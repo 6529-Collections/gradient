@@ -29,7 +29,7 @@ with `Remove-Item Env:FOUNDRY_PROFILE` afterward.
 | [Unit and fuzz suites](../test) | Mint order, interfaces, permissions, metadata isolation, transfers, burns, event order and receiver callbacks |
 | [Stateful model](../test/Lifecycle.t.sol) | An independent ledger tracks three accounts, individual approvals and burns across sequences. Live balances plus burns must equal 101. |
 | [Mutation checks](../tools/mutations.py) | Each selected test passes on the original and fails on its intended change in a temporary directory. Compilation errors and missing tests fail the checker. |
-| [Checker tests](../tools/test_checks.py) | ABI reordering and duplication, altered bytes and storage, ABI string decoding and JSON-RPC batch order |
+| [Checker tests](../tools/test_checks.py) | ABI, bytecode and layout changes, string decoding, RPC batch order, deployment timestamps, holder balances, supply, catalogue ranges, transaction order, write counts and encoded inputs |
 | [Publication inputs](../tools/history.py) | Match 108 calls against a saved explorer export, including 103 SVG payloads. Run separately as described in [verification](verification.md). |
 | [Historical comparison](../tools/mainnet.py) | Deployment events, runtime, supply, balances, URIs and on-chain data at the recorded block. Run separately with network access. |
 

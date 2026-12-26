@@ -152,7 +152,10 @@ def check_docs(artifact, record):
     for method in artifact["methodIdentifiers"]:
         require(f"`{method}`" in spec, f"undocumented method: {method}")
     intro = Path("README.md").read_text(encoding="utf8")
-    for fact in [record["address"], f"{read('deployments/collection.json')['block']:,}"]:
+    snap = read("deployments/collection.json")
+    for fact in [record["address"], f"{snap['block']:,}",
+                 f"{snap['supply']['holderAddresses']} holder addresses",
+                 f"{snap['supply']['outstanding']} remained outstanding"]:
         require(fact in intro, "missing README fact: " + fact)
 
 

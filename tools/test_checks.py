@@ -3,7 +3,7 @@ from unittest.mock import patch
 
 from check import ARTIFACT, check_build, check_collection, check_history, publication_rows, read
 from history import compare
-from mainnet import census, read_batch, string_result, word
+from mainnet import ADMIN, TRANSFER, census, read_batch, replay, string_result, word
 
 
 class BuildTests(unittest.TestCase):
@@ -60,6 +60,25 @@ class CollectionTests(unittest.TestCase):
     def setUp(self):
         self.contract = read("deployments/mainnet.json")
         self.snapshot = read("deployments/collection.json")
+
+    def test_deployment_replay_compares_instants(self):
+        deploy = self.contract["deployment"]
+        address = {"hash": self.contract["address"]}
+        first = self.snapshot["initialRecipient"]
+        tx = {"status": "ok", "hash": deploy["transactionHash"], "created_contract": address,
+              "from": {"hash": deploy["deployer"]}, "block_number": int(deploy["blockNumber"]),
+              "position": int(deploy["transactionIndex"]), "raw_input": "0x1234"}
+        topics = [[ADMIN, word("0x0"), word(deploy["deployer"]), None]]
+        topics.extend([TRANSFER, word("0x0"), word(first), word(hex(i))] for i in range(101))
+        logs = [{"address": address, "topics": entry, "data": "0x", "transaction_hash": tx["hash"]}
+                for entry in topics]
+        events = {"tx": tx, "logs": logs}
+        for timestamp in ("2021-10-05T19:14:56Z", "2021-10-05T19:14:56.000000Z"):
+            tx["timestamp"] = timestamp
+            replay(self.contract, first, "0x1234", events)
+        tx["timestamp"] = "2021-10-05T19:14:56.000001Z"
+        with self.assertRaisesRegex(ValueError, "issuance time"):
+            replay(self.contract, first, "0x1234", events)
 
     def test_census_counts_balances_for_each_distinct_holder(self):
         def batch(calls):

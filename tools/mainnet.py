@@ -76,7 +76,8 @@ def replay(contract, first, bytecode, events):
     require(record["from"]["hash"] == deploy["deployer"], "deployer")
     require(record["block_number"] == int(deploy["blockNumber"]), "deployment block")
     require(record["position"] == int(deploy["transactionIndex"]), "transaction index")
-    require(record["timestamp"] == deploy["timestamp"], "issuance time")
+    require(datetime.fromisoformat(record["timestamp"]) == datetime.fromisoformat(deploy["timestamp"]),
+            "issuance time")
     require(record["raw_input"] == bytecode, "creation bytes")
     require(len(logs) == 102, "deployment event count")
     for i, log in enumerate(logs):
