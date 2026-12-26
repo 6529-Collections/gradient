@@ -1,7 +1,7 @@
 # Contributing and reporting
 
-For a correction to the public record, [open an issue](https://github.com/6529-Collections/gradient/issues)
-or a focused pull request. Include the affected ID or contract call, chain,
+You can report an error in the public record by [opening an issue](https://github.com/6529-Collections/gradient/issues)
+or sending a focused pull request. Include the affected ID or contract call, chain,
 block number and hash, transaction or file, expected result and observation.
 Describe any RPC or gateway limitations. An unavailable endpoint alone cannot
 establish a change in the contract or a missing artwork.
@@ -15,3 +15,18 @@ against the [original release](https://github.com/6529-Collections/gradient/tree
 or [Ethereum record](verification.md) before changing a snapshot. Run
 formatting only on `test`. Sign off commits with `git commit -s` and include
 the affected rule and [checks](testing.md) in the pull request.
+
+## Check the writing
+
+From the repository root, run [6529 Writer 0.10.2](https://github.com/6529-Collections/6529-writer/tree/v0.10.2)
+in a Python environment with Git available.
+
+```sh
+python -m pip install "git+https://github.com/6529-Collections/6529-writer@v0.10.2"
+6529-writer check
+```
+
+[The pull request workflow](../.github/workflows/writing.yml) checks every
+Markdown file. Strict findings fail the check. Review advisory findings in
+context and preserve artwork titles exactly. See the [voice assignments](../.6529-writer.json).
+Run `6529-writer guide --voice technical` for the default guide.

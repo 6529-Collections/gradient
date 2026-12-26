@@ -1,0 +1,18 @@
+{
+  "writer": "0.10.2",
+  "default_voice": "technical",
+  "voices": {
+    "AGENTS.md": "developer",
+    "CONTRIBUTING.md": "developer",
+    ".github/**": "developer",
+    "docs/testing/**": "developer",
+    "docs/testing.md": "developer",
+    "docs/reporting.md": "developer",
+    "docs/contract.md": "solidity",
+    "docs/spec/**": "solidity",
+    "docs/audit/**": "solidity",
+    "docs/architecture.md": "solidity",
+    "SECURITY.md": "solidity"
+  },
+  "include": ["**/*.md"]
+}

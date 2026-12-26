@@ -104,5 +104,5 @@ post-burn or new-administrator snapshot.
 
 The [art manifest](../deployments/art.json) anchors 302 local files to the
 [original release](https://github.com/6529-Collections/gradient/tree/ca1ede60dd799bc17c14a4abcdc867fb6914dcb9).
-Path and hash checks detect local changes. They do not prove that a gateway
-serves those files or that the off-chain files will remain available.
+Path and hash checks detect local changes. They cannot confirm what a gateway
+serves or how long the off-chain files remain available.
