@@ -1,7 +1,9 @@
 """Offline checks for the release, art and documentation. Run after forge build."""
+import csv
 import hashlib
 import json
 import re
+from collections import Counter
 from pathlib import Path
 
 SOURCE = "contracts/6529Gradient.sol"
@@ -71,6 +73,66 @@ def check_art():
         require(digest(Path(path).read_bytes()) == manifests[path], path)
 
 
+def publication_rows():
+    with Path("deployments/publication.csv").open(encoding="utf8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def check_history(records, deployment, snapshot):
+    """Reconstruct the last base URI and administrator and count per-ID writes."""
+    ids = Counter()
+    owners, prefixes, hashes = [], [], set()
+    previous = (int(deployment["blockNumber"]), int(deployment["transactionIndex"]))
+    for row in records:
+        position = int(row["block"]), int(row["index"])
+        require(previous < position and position[0] <= snapshot["block"], "transaction order")
+        previous = position
+        require(row["hash"] not in hashes, "duplicate transaction")
+        hashes.add(row["hash"])
+        value = row["value"]
+        if row["method"] == "transferOwnership":
+            owners.append(value)
+        elif row["method"] == "setBaseURI":
+            prefixes.append(value)
+        else:
+            require(row["method"] == "setTokenData", "unknown method")
+            ids[int(value)] += 1
+    expected = Counter(i for i in range(101) if i != 50)
+    expected.update([17, 18, 80])
+    require(ids == expected, "SVG publication counts")
+    require(len(owners) == 3 and owners[0] == snapshot["initialRecipient"].lower()
+            and owners[-1] == snapshot["owner"].lower(), "administration history")
+    require(len(prefixes) == 2 and prefixes[0] != prefixes[1]
+            and prefixes[-1] == snapshot["baseURI"], "base URI history")
+
+
+def check_collection(snapshot, record):
+    check_history(publication_rows(), record["deployment"], snapshot)
+    counts = snapshot["supply"]
+    require(counts["issued"] == counts["outstanding"] == 101 and counts["burned"] == 0
+            and 0 < counts["holderAddresses"] <= counts["outstanding"], "collection supply")
+    doc = Path("docs/collection.md").read_text(encoding="utf8")
+    covered = []
+    for group in snapshot["groups"]:
+        first, last = group["first"], group["last"]
+        ids = range(first, last + 1)
+        label = str(first) if first == last else f"{first}–{last}"
+        line = (f"| {label} | {len(ids)} | {group['background']} | "
+                f"{group['image']} | {group['tokenData']} |")
+        require(line in doc, "catalogue row: " + label)
+        for i in ids:
+            meta = read(f"gradient-json/{i}")
+            traits = {attr["value"] for attr in meta["attributes"]}
+            require("Background: " + group["background"] in traits, f"background {i}")
+            require(meta["image"].endswith("." + group["image"].lower()), f"image {i}")
+            require(group["tokenData"] == ("SVG" if "svg" in meta else "Empty"), f"data {i}")
+        covered.extend(ids)
+    require(covered == list(range(101)), "catalogue ranges")
+    for fact in [snapshot["timestamp"], f"{snapshot['block']:,}",
+                 f"{counts['holderAddresses']} holder addresses", record["deployment"]["timestamp"]]:
+        require(fact in doc, "catalogue fact: " + fact)
+
+
 def check_docs(artifact, record):
     pages = [Path("README.md"), *Path("docs").rglob("*.md")]
     for page in pages:
@@ -98,5 +160,6 @@ if __name__ == "__main__":
     build, mainnet = read(ARTIFACT), read("deployments/mainnet.json")
     check_build(build, mainnet)
     check_art()
+    check_collection(read("deployments/collection.json"), mainnet)
     check_docs(build, mainnet)
-    print("Verified source, build, ABI, storage, 302 collection files, links and test map")
+    print("Verified source, build, ABI, storage, publication history, 302 collection files, links and test map")

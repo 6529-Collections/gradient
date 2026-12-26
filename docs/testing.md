@@ -30,11 +30,12 @@ with `Remove-Item Env:FOUNDRY_PROFILE` afterward.
 | [Stateful model](../test/Lifecycle.t.sol) | An independent ledger tracks three accounts, individual approvals and burns across sequences. Live balances plus burns must equal 101. |
 | [Mutation checks](../tools/mutations.py) | Each selected test passes on the original and fails on its intended change in a temporary directory. Compilation errors and missing tests fail the checker. |
 | [Checker tests](../tools/test_checks.py) | ABI reordering and duplication, altered bytes and storage, ABI string decoding and JSON-RPC batch order |
-| [Historical comparison](../tools/mainnet.py) | Deployment events, runtime and all token URI and data values at the recorded block. Run separately with network access. |
+| [Publication inputs](../tools/history.py) | Match 108 calls against a saved explorer export, including 103 SVG payloads. Run separately as described in [verification](verification.md). |
+| [Historical comparison](../tools/mainnet.py) | Deployment events, runtime, supply, balances, URIs and on-chain data at the recorded block. Run separately with network access. |
 
 The [workflow](../.github/workflows/ci.yml) runs the offline checks on pull
-requests and main. Scheduled and manually dispatched runs also use the deep
-profile. No workflow uses a signing key or deploys a contract.
+requests and main. Only manual dispatch adds the deep profile. There is no schedule.
+No workflow uses a signing key or deploys a contract.
 
 | Profile | Cases per fuzz test | Sequences | Calls per sequence |
 | --- | ---: | ---: | ---: |
@@ -64,11 +65,4 @@ or sequence. Compare the result with the [contract reference](contract.md)
 before changing a test. The model covers a finite set of actors and actions.
 It cannot prove every possible interaction.
 
-## Contributing
-
-Preserve the original contract and art files. Investigate mismatches against
-the original release or the mainnet transaction before changing a snapshot.
-Run formatting on `test` only. Include the affected rule, reproduction steps
-and checks in the pull request, and sign off your commits. Report sensitive
-issues privately to the maintainers. Keep RPC keys and raw provider logs out
-of issues and commits.
+See [contributing and reporting](reporting.md) for corrections and sensitive concerns.

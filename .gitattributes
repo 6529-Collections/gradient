@@ -5,3 +5,5 @@
 *.yml text eol=lf
 *.json text eol=lf
 contracts/6529Gradient.sol -text
+gradient-*/** -text
+*.csv text eol=lf

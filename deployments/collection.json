@@ -1,6 +1,36 @@
 {
-  "block": 26710824,
-  "hash": "0x9af8010e4374b08bed13b350fe2970f5f5c08506215e66e0bd2957fb3440fc2a",
+  "block": 26713879,
+  "hash": "0x3f99d31c3b6fc4fd9bc96ae192f4ad14b3cd30f75f46a144c08953bdedc7bbf9",
+  "timestamp": "2026-12-26T10:17:59Z",
+  "supply": {
+    "issued": 101,
+    "burned": 0,
+    "outstanding": 101,
+    "holderAddresses": 68
+  },
+  "groups": [
+    {
+      "first": 0,
+      "last": 49,
+      "background": "White",
+      "image": "PNG",
+      "tokenData": "SVG"
+    },
+    {
+      "first": 50,
+      "last": 50,
+      "background": "Black and White",
+      "image": "GIF",
+      "tokenData": "Empty"
+    },
+    {
+      "first": 51,
+      "last": 100,
+      "background": "Black",
+      "image": "PNG",
+      "tokenData": "SVG"
+    }
+  ],
   "initialRecipient": "0xfD22004806A6846EA67ad883356be810F0428793",
   "owner": "0xfD22004806A6846EA67ad883356be810F0428793",
   "baseURI": "https://6529.mypinata.cloud/ipfs/QmVEAjABzeCG7nSQCc5T6E25ENt8UdgC6JGDTSRzkkTygu/"

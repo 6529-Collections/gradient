@@ -23,10 +23,10 @@ They require no signing key.
 
 ```sh
 contract=0x0C58Ef43fF3032005e472cB5709f8908aCb00205
-cast call "$contract" 'ownerOf(uint256)(address)' 9 --block 26710824
-cast call "$contract" 'tokenURI(uint256)(string)' 9 --block 26710824
-cast call "$contract" 'tokenData(uint256)(string)' 9 --block 26710824
-cast call "$contract" 'tokenData(uint256)(string)' 50 --block 26710824
+cast call "$contract" 'ownerOf(uint256)(address)' 9 --block 26713879
+cast call "$contract" 'tokenURI(uint256)(string)' 9 --block 26713879
+cast call "$contract" 'tokenData(uint256)(string)' 9 --block 26713879
+cast call "$contract" 'tokenData(uint256)(string)' 50 --block 26713879
 ```
 
 The second call should return

@@ -1,8 +1,9 @@
 import unittest
 from unittest.mock import patch
 
-from check import ARTIFACT, check_build, read
-from mainnet import read_batch, string_result
+from check import ARTIFACT, check_build, check_collection, check_history, publication_rows, read
+from history import compare
+from mainnet import census, read_batch, string_result, word
 
 
 class BuildTests(unittest.TestCase):
@@ -53,3 +54,64 @@ class ReadTests(unittest.TestCase):
             load.return_value = bad
             with self.assertRaises(ValueError):
                 read_batch(calls)
+
+
+class CollectionTests(unittest.TestCase):
+    def setUp(self):
+        self.contract = read("deployments/mainnet.json")
+        self.snapshot = read("deployments/collection.json")
+
+    def test_census_counts_balances_for_each_distinct_holder(self):
+        def batch(calls):
+            results = []
+            for method, arg in calls:
+                value = int(arg, 16)
+                if method == "ownerOf(uint256)":
+                    results.append(word(hex(1 + value % 2)))
+                else:
+                    self.assertEqual(method, "balanceOf(address)")
+                    results.append(word(hex({1: 51, 2: 50}[value])))
+            return results
+
+        with patch("mainnet.read_batch", side_effect=batch):
+            self.assertEqual(census(lambda method, arg: (method, arg)),
+                             dict(issued=101, outstanding=101, burned=0, holderAddresses=2))
+
+    def test_zero_holder_and_wrong_balance_stop_census(self):
+        with patch("mainnet.read_batch", side_effect=lambda calls: [word("0x0")] * len(calls)):
+            with self.assertRaisesRegex(ValueError, "invalid holder"):
+                census(lambda method, arg: None)
+        with patch("mainnet.read_batch", side_effect=lambda calls: [word("0x1")] * len(calls)):
+            with self.assertRaisesRegex(ValueError, "balance differs"):
+                census(lambda method, arg: None)
+
+    def test_missing_range(self):
+        self.snapshot["groups"].pop(1)
+        with self.assertRaisesRegex(ValueError, "catalogue ranges"):
+            check_collection(self.snapshot, self.contract)
+
+    def test_wrong_burn_count(self):
+        self.snapshot["supply"]["burned"] = 1
+        with self.assertRaisesRegex(ValueError, "collection supply"):
+            check_collection(self.snapshot, self.contract)
+
+    def test_missing_or_reordered_transactions(self):
+        records = publication_rows()
+        deployment = self.contract["deployment"]
+        with self.assertRaisesRegex(ValueError, "SVG publication counts"):
+            check_history(records[:3] + records[4:], deployment, self.snapshot)
+        records[3], records[4] = records[4], records[3]
+        with self.assertRaisesRegex(ValueError, "transaction order"):
+            check_history(records, deployment, self.snapshot)
+
+    def test_exact_call_data(self):
+        row = publication_rows()[0]
+        tx = {"hash": row["hash"], "blockNumber": row["block"], "transactionIndex": row["index"],
+              "from": self.contract["deployment"]["deployer"], "to": self.contract["address"],
+              "timeStamp": "1633462811", "txreceipt_status": "1",
+              "input": "0xf2fde38b" + word(self.snapshot["initialRecipient"])[2:]}
+        methods = read(ARTIFACT)["methodIdentifiers"]
+        compare({"result": [tx]}, [row], self.contract, methods)
+        tx["input"] = tx["input"][:-1] + "0"
+        with self.assertRaisesRegex(ValueError, "transaction"):
+            compare({"result": [tx]}, [row], self.contract, methods)

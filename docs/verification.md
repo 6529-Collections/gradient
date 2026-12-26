@@ -6,7 +6,12 @@
 reports exact creation and runtime matches for the [mainnet deployment](../deployments/mainnet.json).
 The source is one flattened Solidity file. Its path, whitespace and final newlines
 affect the metadata hash. Keep [the original bytes](../contracts/6529Gradient.sol)
-intact, including the trailing blank lines.
+intact, including the trailing blank lines. The [ABI](../abi/Gradient6529.json)
+and [storage layout](../abi/storage.json) describe that build.
+
+This verification covers Ethereum mainnet. The original repository also listed
+Rinkeby address `0xa423b2c73584312d3f166f827d2d09f0eb63efa5`. This record
+makes no bytecode or issuance claim about that testnet address.
 
 | Input or output | Value |
 | --- | --- |
@@ -30,7 +35,7 @@ to the deployer, `0x5797893B168db34E4f421614d1A539715A4DdD70`. The next 101
 events transferred consecutive IDs from zero to
 `0xfD22004806A6846EA67ad883356be810F0428793`.
 
-At [block 26,710,824](https://etherscan.io/block/26710824), the original token
+At [block 26,713,879](https://etherscan.io/block/26713879), the original token
 recipient also held the administrator role. All 101 URI reads succeeded with
 the [recorded prefix](../deployments/collection.json) followed by the ID.
 All 100 SVGs matched the corresponding on-chain data. ID 50 returned empty data.
@@ -41,8 +46,10 @@ These observations say nothing about later ownership or updates.
 With `ETH_RPC_URL` set to an Ethereum mainnet archive endpoint that supports
 batches of ten requests, run `python tools/mainnet.py` after building. The
 script compares the Blockscout creation input and every event in order,
-then checks the chain ID, block hash, runtime, administrator and 202 token
-reads. It makes no transactions. Keep provider credentials out of commits.
+then checks the chain ID, block number, hash, timestamp, runtime and
+administrator. It reads `ownerOf`, `tokenURI` and `tokenData` for every ID
+and checks `balanceOf` for each distinct holder. It makes no transactions.
+Keep provider credentials out of commits.
 
 If Blockscout restricts the Python client, supply a local export with
 `python tools/mainnet.py --events events.json`. The file has two fields.
@@ -51,6 +58,33 @@ and `logs` holds the concatenated `items` arrays from
 [the logs endpoint](https://eth.blockscout.com/api/v2/transactions/0x51dd94e11a593be96e7be2e41e9c2da4ad9b5a1e4f17ba8541a56644a1f8c264/logs).
 Pass each response's `next_page_params` as the next query until it is null.
 The recorded check used this export path. The RPC queries still run live.
+
+## Reconstruct the publication history
+
+Save the [Blockscout transaction export](https://eth.blockscout.com/api?module=account&action=txlist&address=0x0C58Ef43fF3032005e472cB5709f8908aCb00205&startblock=13360863&endblock=13373107&sort=asc)
+as `txlist.json` outside the repository. From the checkout root, run
+`python tools/history.py ../txlist.json` with the path to your copy.
+The checker selects successful direct calls to the two setters and
+`transferOwnership` in ascending order. It re-encodes the arguments using
+the local SVGs, checks every input byte, and follows the administrator
+through the three ownership transfers. Its [index](../deployments/publication.csv)
+covers blocks 13,360,863 through 13,373,107 inclusive. This comparison relies
+on the explorer's transaction history. The separate RPC reads establish the
+later state of the collection.
+
+## Compare a newer block
+
+Run `python tools/mainnet.py --finalized` with the same provider and optional
+`--events` file. It selects one finalized block, uses that block number for
+every read, and prints a candidate timestamp, block hash and supply summary.
+It leaves tracked files unchanged. The historical checks expect all 101 IDs
+to exist and the administrator, URIs and SVGs to match this record.
+
+A failed read stops the comparison. Investigate any change before recording
+a new snapshot. For a missing ID, check for a Transfer event to zero and
+confirm absence with a second provider. Never count a provider error as a burn.
+Preserve the original issuance record, review changes in the snapshot and
+catalogue together, update the example reads and rerun the pinned checks.
 
 The [art manifest](../deployments/art.json) anchors 302 local files to the
 [original release](https://github.com/6529-Collections/gradient/tree/ca1ede60dd799bc17c14a4abcdc867fb6914dcb9).

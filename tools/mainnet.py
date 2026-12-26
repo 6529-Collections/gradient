@@ -2,6 +2,8 @@
 import argparse
 import json
 import os
+from collections import Counter
+from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -74,6 +76,7 @@ def replay(contract, first, bytecode, events):
     require(record["from"]["hash"] == deploy["deployer"], "deployer")
     require(record["block_number"] == int(deploy["blockNumber"]), "deployment block")
     require(record["position"] == int(deploy["transactionIndex"]), "transaction index")
+    require(record["timestamp"] == deploy["timestamp"], "issuance time")
     require(record["raw_input"] == bytecode, "creation bytes")
     require(len(logs) == 102, "deployment event count")
     for i, log in enumerate(logs):
@@ -83,31 +86,66 @@ def replay(contract, first, bytecode, events):
                 and log["topics"] == topics and log["data"] == "0x", f"deployment log {i}")
 
 
+def census(call):
+    """Every original ID must still exist to reproduce this no-burn snapshot."""
+    balances = Counter()
+    for start in range(0, 101, 10):
+        ids = range(start, min(start + 10, 101))
+        results = read_batch([call("ownerOf(uint256)", f"{i:064x}") for i in ids])
+        for i, raw in zip(ids, results, strict=True):
+            require(len(raw) == 66 and raw.startswith("0x") and 0 < int(raw, 16) < 2**160,
+                    f"invalid holder for {i}")
+            balances[raw.lower()] += 1
+
+    holders = sorted(balances)
+    for start in range(0, len(holders), 10):
+        group = holders[start:start + 10]
+        results = read_batch([call("balanceOf(address)", holder[2:]) for holder in group])
+        for holder, raw in zip(group, results, strict=True):
+            require(raw == word(hex(balances[holder])), "balance differs from owner count")
+
+    # With no mint path after construction, each missing ID would require a burn.
+    # Any failed read above stops the census. Never classify RPC errors as burns.
+    return {"issued": 101, "burned": 101 - balances.total(), "outstanding": balances.total(),
+            "holderAddresses": len(holders)}
+
+
 def main():
     contract = json.loads(Path("deployments/mainnet.json").read_bytes())
     snap = json.loads(Path("deployments/collection.json").read_bytes())
     artifact = json.loads(Path("out/6529Gradient.sol/Gradient6529.json").read_bytes())
-    block = hex(snap["block"])
     address = contract["address"]
     parser = argparse.ArgumentParser()
     parser.add_argument("--events", type=Path, help="saved Blockscout transaction and logs")
+    parser.add_argument("--finalized", action="store_true",
+                        help="compare the same collection at a new finalized block")
     args = parser.parse_args()
     events = (json.loads(args.events.read_text(encoding="utf-8-sig")) if args.events
               else fetch_events(contract["deployment"]["transactionHash"]))
     replay(contract, snap["initialRecipient"], artifact["bytecode"]["object"], events)
     print("Verified creation input and 102 deployment events")
 
+    tag = "finalized" if args.finalized else hex(snap["block"])
+    chain, header = read_batch([("eth_chainId", []), ("eth_getBlockByNumber", [tag, False])])
+    require(chain == "0x1" and header, "missing Ethereum mainnet header")
+    block = header["number"]
+    timestamp = datetime.fromtimestamp(int(header["timestamp"], 16), UTC)
+    observed = {"block": int(block, 16), "hash": header["hash"],
+                "timestamp": timestamp.strftime("%Y-%m-%dT%H:%M:%SZ")}
+    if not args.finalized:
+        require(all(snap[k] == v for k, v in observed.items()), "snapshot block")
+
     def call(signature, args=""):
         data = "0x" + artifact["methodIdentifiers"][signature] + args
         return "eth_call", [{"to": address, "data": data}, block]
 
-    chain, header, runtime, admin = read_batch([
-        ("eth_chainId", []), ("eth_getBlockByNumber", [block, False]),
-        ("eth_getCode", [address, block]), call("owner()")])
-    require(chain == "0x1" and header["hash"] == snap["hash"], "chain or block")
+    runtime, admin = read_batch([("eth_getCode", [address, block]), call("owner()")])
     require(runtime == artifact["deployedBytecode"]["object"], "runtime bytes")
     require(admin == word(snap["owner"]), "contract owner")
-    print("Verified runtime and owner")
+    print("Verified runtime and administrator")
+    observed["supply"] = census(call)
+    if not args.finalized:
+        require(observed["supply"] == snap["supply"], "supply or holder count")
     for start in range(0, 101, 5):
         ids = range(start, min(101, start + 5))
         results = read_batch([call(method, f"{i:064x}") for i in ids
@@ -116,7 +154,8 @@ def main():
             expected = b"" if i == 50 else Path(f"gradient-svg/{i:03d}.svg").read_bytes()
             require(string_result(uri) == (snap["baseURI"] + str(i)).encode(), f"URI {i}")
             require(string_result(data) == expected, f"data {i}")
-    print(f"Verified all 101 token URIs and data at block {snap['block']}")
+    print("Verified all 101 token URIs, data, owners and holder balances")
+    print(json.dumps(observed, indent=2))
 
 
 if __name__ == "__main__":

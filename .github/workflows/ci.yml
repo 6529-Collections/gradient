@@ -4,8 +4,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  schedule:
-    - cron: "27 3 * * *"
 
 permissions:
   contents: read
@@ -33,5 +31,5 @@ jobs:
       - name: Coverage
         run: FOUNDRY_PROFILE=lite forge coverage --report summary
       - name: Extended fuzz and invariant runs
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch'
         run: FOUNDRY_PROFILE=deep forge test
