@@ -1,0 +1,35 @@
+name: Gradient
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - uses: foundry-rs/foundry-toolchain@908c540300062bd5a7e473851cdb4282204cee09
+        with:
+          version: v1.7.1
+      - run: forge fmt --check
+      - run: forge build
+      - run: python tools/check.py
+      - run: python -m unittest discover -s tools
+      - run: forge test
+      - run: python tools/mutations.py
+      - name: Coverage
+        run: FOUNDRY_PROFILE=lite forge coverage --report summary
+      - name: Extended fuzz and invariant runs
+        if: github.event_name == 'workflow_dispatch'
+        run: FOUNDRY_PROFILE=deep forge test

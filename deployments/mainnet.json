@@ -1,0 +1,41 @@
+{
+  "chainId": "1",
+  "address": "0x0C58Ef43fF3032005e472cB5709f8908aCb00205",
+  "deployment": {
+    "transactionHash": "0x51dd94e11a593be96e7be2e41e9c2da4ad9b5a1e4f17ba8541a56644a1f8c264",
+    "blockNumber": "13360863",
+    "transactionIndex": "138",
+    "deployer": "0x5797893B168db34E4f421614d1A539715A4DdD70",
+    "timestamp": "2021-10-05T19:14:56Z"
+  },
+  "compilation": {
+    "language": "Solidity",
+    "compiler": "solc",
+    "compilerVersion": "0.8.4+commit.c7e474f2",
+    "compilerSettings": {
+      "metadata": {
+        "bytecodeHash": "ipfs"
+      },
+      "libraries": {},
+      "optimizer": {
+        "runs": 200,
+        "enabled": false
+      },
+      "evmVersion": "istanbul",
+      "remappings": []
+    },
+    "name": "Gradient6529",
+    "fullyQualifiedName": "contracts/6529Gradient.sol:Gradient6529"
+  },
+  "sourceSha256": "d3d6748bc0210cefc1c559a09c8f210d63d250a3ae939a5b19ced5469f7a65b0",
+  "sourceKeccak256": "0xae607a1f00988a9b891750c8faef72f9cd042387a5561850404a7b8670d2f9ce",
+  "sourcify": "https://sourcify.dev/server/v2/contract/1/0x0C58Ef43fF3032005e472cB5709f8908aCb00205?fields=all",
+  "creation": {
+    "bytes": 15481,
+    "sha256": "b03202015807b92404b02276443d83fb7930f2697c8e0b0df0b5c271039a7a50"
+  },
+  "runtime": {
+    "bytes": 12401,
+    "sha256": "5b4fa617493cc45d34c4a21f8faed9ab1355c0340c7b0fcb224388123be4d0da"
+  }
+}
