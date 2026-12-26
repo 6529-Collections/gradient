@@ -1,0 +1,37 @@
+[profile.default]
+src = "contracts"
+solc_version = "0.8.4"
+auto_detect_solc = false
+auto_detect_remappings = false
+evm_version = "istanbul"
+optimizer = false
+optimizer_runs = 200
+bytecode_hash = "ipfs"
+extra_output = ["storageLayout"]
+
+[profile.default.fuzz]
+runs = 256
+
+[profile.default.invariant]
+runs = 256
+depth = 128
+fail_on_revert = true
+
+[profile.deep.fuzz]
+runs = 10000
+
+[profile.deep.invariant]
+runs = 2000
+depth = 256
+
+[profile.lite.fuzz]
+runs = 64
+
+[profile.lite.invariant]
+runs = 16
+depth = 64
+
+[fmt]
+line_length = 100
+bracket_spacing = true
+ignore = ["contracts/6529Gradient.sol"]

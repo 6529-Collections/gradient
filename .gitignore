@@ -25,3 +25,12 @@ Icon
 Network Trash Folder
 Temporary Items
 .apdisk
+
+# Foundry and local checks
+out*/
+cache*/
+broadcast/
+.env*
+__pycache__/
+*.pyc
+lcov.info

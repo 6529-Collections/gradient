@@ -1,38 +1,50 @@
-# The 6529 Gradient Collection
+# 6529 Gradient
 
-### Contracts  
-**Mainnet** `0x0c58ef43ff3032005e472cb5709f8908acb00205`  
-**Rinkeby** `0xa423b2c73584312d3f166f827d2d09f0eb63efa5`
+6529 Gradient is a collection of 101 one-of-one works on Ethereum. The contract
+minted every token, **0 through 100**, in a single transaction on October 5, 2021.
+This repository brings the original art and metadata together with the verified
+ERC-721 source and the tests that reproduce its behavior.
 
-### Gateway [IPFS]  
-`https://6529.mypinata.cloud`  
+| [#0](gradient-json/0) | [#25](gradient-json/25) | [#49](gradient-json/49) | [#51](gradient-json/51) | [#75](gradient-json/75) | [#100](gradient-json/100) |
+| --- | --- | --- | --- | --- | --- |
+| ![Gradient 0](gradient-image/000.png) | ![Gradient 25](gradient-image/025.png) | ![Gradient 49](gradient-image/049.png) | ![Gradient 51](gradient-image/051.png) | ![Gradient 75](gradient-image/075.png) | ![Gradient 100](gradient-image/100.png) |
 
-### Metadata  
-`https://6529.mypinata.cloud/ipfs/QmVEAjABzeCG7nSQCc5T6E25ENt8UdgC6JGDTSRzkkTygu/{token_id}`
+**Where is [#50](gradient-json/50)?** It moves. Its metadata points to
+[the animated GIF](gradient-gif/050.gif). At Ethereum block **26,710,824**,
+`tokenData(50)` returned an empty string. The other 100 calls returned the
+[SVG files](gradient-svg) byte for byte. A reader that only displays on-chain
+SVGs will miss the middle work.
 
-### OpenSea  
+## Find the contract
 
-`https://opensea.io/collection/6529-gradient`
+| | |
+| --- | --- |
+| Ethereum mainnet | [`0x0C58Ef43fF3032005e472cB5709f8908aCb00205`](https://etherscan.io/address/0x0C58Ef43fF3032005e472cB5709f8908aCb00205#code) |
+| Deployment | [Block 13,360,863, transaction 138](https://etherscan.io/tx/0x51dd94e11a593be96e7be2e41e9c2da4ad9b5a1e4f17ba8541a56644a1f8c264) |
+| Contract | [Gradient6529](contracts/6529Gradient.sol) · [ABI](abi/Gradient6529.json) · [Storage layout](abi/storage.json) |
+| Collection | [OpenSea](https://opensea.io/collection/6529-gradient) · [Metadata](gradient-json) · [PNG files](gradient-image) |
+| Historical Rinkeby address | `0xa423b2c73584312d3f166f827d2d09f0eb63efa5` (outside the mainnet verification) |
 
-### Reading on-chain data
-```python
-import os
-import json
-import dotenv
-dotenv.load_dotenv()
+## Start here
 
-# Infura credentials (or other Web3 provider)
-from web3 import Web3
-INFURA_ENDPOINT = "https://mainnet.infura.io/v3/{}".format(os.getenv("INFURA_KEY"))
-ADDRESS = "0x0C58Ef43fF3032005e472cB5709f8908aCb00205"
-ABI = json.loads("0x0C58Ef43fF3032005e472cB5709f8908aCb00205.json")
+- **Collectors** can [trace a token](docs/reading.md) from its ID to the local
+  files, the metadata URI and the bytes stored on Ethereum.
+- **Integrators** can [look up every contract call](docs/contract.md), including
+  who can change the metadata and what happens after a burn.
+- **Contributors** can [reproduce the build and run the checks](docs/testing.md).
+  The [verification record](docs/verification.md) identifies the deployed code,
+  source, compiler settings and historical reads.
 
-# Initialize connection
-w3 = Web3(Web3.HTTPProvider(INFURA_ENDPOINT))
-contract = w3.eth.contract(address=ADDRESS, abi=ABI)
+With Foundry 1.7.1 and Python 3.12, run these commands from the checkout root.
+Foundry downloads Solidity 0.8.4 on first use. No wallet or RPC provider is
+needed for these checks.
 
-# Retrieve on-chain data
-token_id = 0
-data = contract.functions.tokenData(token_id).call()
-print(data)
+```sh
+forge build
+python tools/check.py
+forge test
 ```
+
+The source preserves its original MIT identifier. This repository makes no
+new license grant for the artwork. The test suite checks the existing deployment
+and its local reproduction. It does not constitute an audit.
