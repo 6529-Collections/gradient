@@ -1,8 +1,8 @@
 import unittest
 from unittest.mock import patch
 
-from check import ARTIFACT, check_build, check_collection, check_history, publication_rows, read
-from history import compare
+from check import ARTIFACT, check_build, check_collection, check_history, digest, publication_rows, read
+from history import abi_string, calldata, compare
 from mainnet import ADMIN, TRANSFER, census, read_batch, replay, string_result, word
 
 
@@ -123,14 +123,38 @@ class CollectionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "transaction order"):
             check_history(records, deployment, self.snapshot)
 
+    def test_string_payload_boundaries(self):
+        self.assertEqual(abi_string(b""), bytes(32))
+        self.assertEqual(abi_string(b"a" * 32), bytes(31) + bytes([32]) + b"a" * 32)
+        self.assertEqual(abi_string(b"a" * 33), bytes(31) + bytes([33]) + b"a" * 33 + bytes(31))
+
+    def test_published_setter_inputs(self):
+        # SHA-256 of the full transaction inputs from Blockscout, including selectors.
+        methods = read(ARTIFACT)["methodIdentifiers"]
+        rows = publication_rows()
+        for index, expected in [
+            (1, "2face7372ef37c2cf40688fa18f5f1ec5e06c5a1b6b2f2146675d75b2a0b1df0"),
+            (3, "c2b75f23524deb57b5972c0302afc45c0fcd270503c7a9b3d701d1b9e43a49ac"),
+        ]:
+            data = bytes.fromhex(calldata(rows[index], methods)[2:])
+            self.assertEqual(digest(data), expected, rows[index]["hash"])
+
     def test_exact_call_data(self):
-        row = publication_rows()[0]
+        row, second = publication_rows()[:2]
         tx = {"hash": row["hash"], "blockNumber": row["block"], "transactionIndex": row["index"],
               "from": self.contract["deployment"]["deployer"], "to": self.contract["address"],
               "timeStamp": "1633462811", "txreceipt_status": "1",
               "input": "0xf2fde38b" + word(self.snapshot["initialRecipient"])[2:]}
         methods = read(ARTIFACT)["methodIdentifiers"]
-        compare({"result": [tx]}, [row], self.contract, methods)
+        prefix = second["value"].encode()
+        payload = (32).to_bytes(32) + len(prefix).to_bytes(32) + prefix + bytes(-len(prefix) % 32)
+        update = {**tx, "hash": second["hash"], "blockNumber": second["block"],
+                  "transactionIndex": second["index"], "timeStamp": "1633543997",
+                  "from": self.snapshot["initialRecipient"], "input": "0x55f804b3" + payload.hex()}
+        compare({"result": [tx, update]}, [row, second], self.contract, methods)
+        with self.assertRaisesRegex(ValueError, "transaction"):
+            wrong_sender = {**update, "from": tx["from"]}
+            compare({"result": [tx, wrong_sender]}, [row, second], self.contract, methods)
         tx["input"] = tx["input"][:-1] + "0"
         with self.assertRaisesRegex(ValueError, "transaction"):
             compare({"result": [tx]}, [row], self.contract, methods)

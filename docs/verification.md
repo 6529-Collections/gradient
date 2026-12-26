@@ -80,11 +80,27 @@ every read, and prints a candidate timestamp, block hash and supply summary.
 It leaves tracked files unchanged. The historical checks expect all 101 IDs
 to exist and the administrator, URIs and SVGs to match this record.
 
-A failed read stops the comparison. Investigate any change before recording
-a new snapshot. For a missing ID, check for a Transfer event to zero and
-confirm absence with a second provider. Never count a provider error as a burn.
-Preserve the original issuance record, review changes in the snapshot and
-catalogue together, update the example reads and rerun the pinned checks.
+The pinned checks reproduce the December 26 record. Keep that snapshot
+and the October 2021 transaction index intact. A successful comparison can
+accompany a dated observation with the new block number, hash and holder count.
+A failed RPC call provides no evidence of a burn or an ownership change.
+
+If the comparison stops because the contract state changed, document the
+change in a separate dated record. The current checker cannot validate a
+post-burn or new-administrator snapshot.
+
+- For a burn, verify the Transfer event to zero and the ID's absence with
+  another provider at the same block. Record the ID and transaction. A new
+  checker must reconcile the original 101 mints with confirmed burns and
+  outstanding IDs, then check ownership, balances and metadata for surviving
+  tokens. Keep the zero-burn checks for the original block.
+- For an administrator change, trace subsequent OwnershipTransferred events
+  from the last indexed administrator and compare the result with owner() at
+  the later block. Keep these events outside the original publication window.
+  A new checker must verify that chain of events before accepting a changed
+  administrator.
+
+## Scope of the file checks
 
 The [art manifest](../deployments/art.json) anchors 302 local files to the
 [original release](https://github.com/6529-Collections/gradient/tree/ca1ede60dd799bc17c14a4abcdc867fb6914dcb9).
