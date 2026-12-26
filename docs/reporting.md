@@ -19,10 +19,11 @@ the affected rule and [checks](testing.md) in the pull request.
 ## Check the writing
 
 From the repository root, run [6529 Writer 0.10.2](https://github.com/6529-Collections/6529-writer/tree/v0.10.2)
-in a Python environment with Git available.
+with Python 3.10 or later and Git. The install command pins the same release
+commit as the workflow.
 
 ```sh
-python -m pip install "git+https://github.com/6529-Collections/6529-writer@v0.10.2"
+python -m pip install "git+https://github.com/6529-Collections/6529-writer@c4367d585cea663be630b97356a8654455a3b3ab"
 6529-writer check
 ```
 

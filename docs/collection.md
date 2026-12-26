@@ -38,7 +38,7 @@ is the token ID. The SVG file supplies the complete string argument.
 
 The **103 SVG writes** cover 100 distinct works. The administrator wrote
 the SVGs for [17](../gradient-svg/017.svg) and [18](../gradient-svg/018.svg)
-twice each. The last repeat was for [80](../gradient-svg/080.svg).
+twice each. The index also records two writes for [80](../gradient-svg/080.svg).
 Each repeat matched the original bytes. No write in the index targets ID 50.
 The metadata setters emit no event, so a log-only reconstruction misses these calls.
 The index covers direct calls through block 13,373,107. It does not describe
