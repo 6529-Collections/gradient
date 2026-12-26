@@ -43,7 +43,7 @@ No workflow uses a signing key or deploys a contract.
 | default | 256 | 256 | 128 |
 | deep | 10,000 | 2,000 | 256 |
 
-The handler selects approvals, transfers, safe transfers and burns. It checks
+The handler calls `approve`, `transferFrom`, `safeTransferFrom` or `burn`. It checks
 the selected ID after each transition and all 101 IDs at the end of each
 sequence. Selecting a burned ID is a no-op. Any unexpected revert fails the
 run. Operator grants, administration and receiver behavior have separate

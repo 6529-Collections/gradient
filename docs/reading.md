@@ -29,7 +29,7 @@ cast call "$contract" 'tokenData(uint256)(string)' 9 --block 26713879
 cast call "$contract" 'tokenData(uint256)(string)' 50 --block 26713879
 ```
 
-The second call should return
+At the recorded block, the second call returns
 `https://6529.mypinata.cloud/ipfs/QmVEAjABzeCG7nSQCc5T6E25ENt8UdgC6JGDTSRzkkTygu/9`.
 The third returns SVG text and the last returns `""`. Cast quotes strings
 for display. The [verification tool](../tools/mainnet.py) compares decoded
@@ -37,10 +37,10 @@ bytes before display formatting.
 
 For another client, use the [ABI array](../abi/Gradient6529.json) with chain ID
 1. Read all fields at the same block. A successful call returning empty data
-differs from a revert for an absent token and from an RPC error. A provider
-without historical state may return an error for every token.
+differs from a revert for an absent token and from an RPC error. If every
+read fails, check whether the provider supports historical state at that block.
 
-Treat data and fetched metadata as untrusted input. Display an SVG as an image
-in an isolated context. Avoid injecting arbitrary markup into a page. The
-contract owner can change both strings, so a captured URI describes one block.
+Treat data and fetched metadata as untrusted input. Display SVGs in an `<img>`
+element. Keep the SVG markup out of the page's HTML. The contract owner
+can change both strings, so a captured URI describes one block.
 See [contract roles](contract.md) for the update rules.

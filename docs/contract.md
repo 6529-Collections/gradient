@@ -39,8 +39,10 @@ to move someone else's tokens. A token purchase grants no administrative rights.
 | `renounceOwnership()` | Sets the administrator to zero. No public method restores the role. Tokens remain transferable and burnable. |
 
 The final four calls require the administrator. Both ownership changes emit
-`OwnershipTransferred`. Neither metadata setter emits an event. Reading only
-the event history will miss metadata updates. Record the block for each read.
+`OwnershipTransferred`. Neither metadata setter emits an event. Record the
+block for each read of `tokenURI` and `tokenData`. A value can change and
+return to its earlier state between reads. To trace every update, inspect
+successful calls to both setters, including internal calls.
 
 ## Approvals, transfers and burns
 
@@ -65,9 +67,10 @@ the event history will miss metadata updates. Record the block for each read.
 
 ## Behavior and tests
 
-The [offline checker](../tools/check.py) checks every compiled method signature
-and flags any missing or obsolete test names on this page.
-Each row links to the suite that exercises the rule.
+The [offline checker](../tools/check.py) checks that the reference lists every
+compiled method signature. It compares test names in backticks throughout
+the reference with the functions in `test/*.t.sol` and flags missing or
+obsolete names. Each row links to the suite that exercises the rule.
 
 | Rule | Executable checks |
 | --- | --- |

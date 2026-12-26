@@ -36,10 +36,11 @@ is the token ID. The SVG file supplies the complete string argument.
 | October 7, 14:35:34 | [Administration returned](https://etherscan.io/tx/0xfaddd7087b419bcf91bec0db1878cd0eab3ea7e94113d8e6276c711a8d5b8ea0) to the initial token recipient. |
 | October 7, 17:20:42 | A [second base URI](https://etherscan.io/tx/0x628c9c290546b2ae004ed092f7c4bb4b1343fbbad0dc1c44849db73674d1965b) selected the directory observed at the snapshot. |
 
-There were **103 SVG writes**. IDs [17](../gradient-svg/017.svg),
-[18](../gradient-svg/018.svg) and [80](../gradient-svg/080.svg) each received
-the same bytes twice. No write in the index targets ID 50. The metadata
-setters emit no event, so a log-only reconstruction would miss these calls.
+The **103 SVG writes** cover 100 distinct works. The administrator wrote
+the SVGs for [17](../gradient-svg/017.svg) and [18](../gradient-svg/018.svg)
+twice each. The index also records two writes for [80](../gradient-svg/080.svg).
+Each repeat matched the original bytes. No write in the index targets ID 50.
+The metadata setters emit no event, so a log-only reconstruction misses these calls.
 The index covers direct calls through block 13,373,107. It does not describe
 every subsequent transfer or every internal call.
 
