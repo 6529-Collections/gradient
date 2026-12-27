@@ -1,0 +1,103 @@
+{
+  "chainId": 1,
+  "deployer": "0xb0EFAe14DE97C29b18B979E1F0faeFA040a3cBc0",
+  "contracts": {
+    "GradientRenderer": {
+      "address": "0xb1730D9BEC5DC18C52A0c425A7bC7e499c1Deb4F",
+      "transaction": "0x033c2a13afea12fa650eab57bf56286dde1ab2f3511952fe8e89711dc62fed82",
+      "nonce": 112,
+      "block": 26724607,
+      "blockHash": "0x3e989a21a76e8ee428b03221838271b2b1841709aa4aeedadfbffd26c2249655",
+      "timestamp": "2026-12-27T22:19:59+00:00",
+      "gasUsed": 2569097,
+      "effectiveGasPriceWei": 54928247,
+      "feeWei": "141115994582959",
+      "runtimeSha256": "3db0e0cb2ef5e2ce1876ba9de804bbc3d04da93da9c9e3e6d2d5a901bbf2bf06",
+      "creationInputSha256": "3f578b58a05bbd35699c308e1e652a85b08dfb4c63bf2b3e1e1a366012075a1c",
+      "constructorArguments": [],
+      "runtimeBytes": 11636,
+      "storageLayout": {
+        "storage": [],
+        "types": {}
+      }
+    },
+    "RenderCompatibilityTest": {
+      "address": "0x280284B22547A05AEdFCd52f11fFA893364b480A",
+      "transaction": "0x6fdb3cd76fe821313c974826c35b0ee350388e50d752c95be59648abfa286c86",
+      "nonce": 113,
+      "block": 26724609,
+      "blockHash": "0x47be77f66db96fd22cf7348e92e5962669e0ba79b996ae43c3109d4eb6750caa",
+      "timestamp": "2026-12-27T22:20:23+00:00",
+      "gasUsed": 792572,
+      "effectiveGasPriceWei": 55748033,
+      "feeWei": "44184330010876",
+      "runtimeSha256": "b37bc22b4edb5faa9b2acfc6e879a099fafff0bbe6a2179b05c8de05f0bf68d4",
+      "creationInputSha256": "2f10be2a10dfe241bd70bf8ce5f3ba6557d77b1dca9a1104f8fb4486dc838f63",
+      "constructorArguments": [
+        "0xb1730D9BEC5DC18C52A0c425A7bC7e499c1Deb4F"
+      ],
+      "runtimeBytes": 3256,
+      "storageLayout": {
+        "storage": [
+          {
+            "contract": "src/RenderCompatibilityTest.sol:RenderCompatibilityTest",
+            "label": "active",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_uint256"
+          }
+        ],
+        "types": {
+          "t_uint256": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          }
+        }
+      }
+    }
+  },
+  "verification": {
+    "block": 26724616,
+    "hash": "0xde062a7be168a70e6e2e53e05da508a36d485b4b6740a53d106c66648c040c02",
+    "timestamp": "2026-12-27T22:21:47+00:00",
+    "matched": {
+      "originalJSON": 101,
+      "tokenJSON": 101,
+      "SVG": 100,
+      "GIF": 1,
+      "originalTokenURIs": 101
+    }
+  },
+  "combinedFeeWei": "185300324593835",
+  "sampleTokens": [
+    {
+      "id": 49,
+      "url": "https://opensea.io/item/ethereum/0x280284b22547a05aedfcd52f11ffa893364b480a/49"
+    },
+    {
+      "id": 50,
+      "url": "https://opensea.io/item/ethereum/0x280284b22547a05aedfcd52f11ffa893364b480a/50"
+    }
+  ],
+  "originalURIs": {
+    "49": "https://6529.mypinata.cloud/ipfs/QmVEAjABzeCG7nSQCc5T6E25ENt8UdgC6JGDTSRzkkTygu/49",
+    "50": "https://6529.mypinata.cloud/ipfs/QmVEAjABzeCG7nSQCc5T6E25ENt8UdgC6JGDTSRzkkTygu/50"
+  },
+  "compiler": {
+    "version": "0.8.30+commit.73712a01",
+    "evmVersion": "cancun",
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "bytecodeHash": "ipfs"
+  },
+  "sources": {
+    "src/GradientGIF.sol": "e43b2f1c83e12aebf8b6297c54275356f9fa86dd8b18e3a8bbf55da6e0dddaed",
+    "src/GradientRenderer.sol": "c89f9c6b9b6d2f0bd8b86db202e4ba2d9f115d259b77732de484070d2cddd62a",
+    "src/GradientSVG.sol": "f1c64284543ac1212751b1f6798f50519d3311edaab42edac63599c8362bbe77",
+    "src/RenderCompatibilityTest.sol": "f2bc1d2be3b224d89e3d124bfb9eb61cf27594819641485f7e0a3f01bab4f7fb"
+  },
+  "manifestSha256": "b588956f17d50ae28bb78b66533746e62bfcb6071b0769235d80ad7c176ea318"
+}

@@ -139,7 +139,7 @@ def check_collection(snapshot, record):
 
 
 def check_docs(artifact, record):
-    pages = [Path("README.md"), *Path("docs").rglob("*.md")]
+    pages = [Path("README.md"), *Path("docs").rglob("*.md"), *Path("renderer").glob("*.md")]
     for page in pages:
         for link in re.findall(r"\]\(([^)]+)\)", page.read_text(encoding="utf8")):
             if not link.startswith("https://"):

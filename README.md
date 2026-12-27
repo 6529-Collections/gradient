@@ -50,6 +50,16 @@ all 101 remained outstanding across 68 holder addresses. None had burned.
 The contract still supports transfers and burns. Its administrator can change
 the metadata and on-chain data.
 
+## On-chain renderer
+
+The separate [Gradient renderer](renderer/README.md) at
+[`0xb1730D9BEC5DC18C52A0c425A7bC7e499c1Deb4F`](https://etherscan.io/address/0xb1730D9BEC5DC18C52A0c425A7bC7e499c1Deb4F)
+reproduces 100 SVGs and the original animated GIF for #50 on Ethereum.
+At block 26,724,616 on December 27, 2026, all original token URIs still
+pointed to the IPFS gateway. The [contract reference](renderer/REFERENCE.md)
+explains both URI paths. Compare the [deployment record](renderer/deployments/mainnet.json)
+with the [validation results](renderer/TESTING.md).
+
 ## Read the record
 
 - [Collection history](docs/collection.md) covers issuance, the artwork index,

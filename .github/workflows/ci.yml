@@ -30,6 +30,16 @@ jobs:
       - run: python tools/mutations.py
       - name: Coverage
         run: python tools/coverage_gate.py
+      - name: Replay renderer and sample deployments
+        working-directory: renderer
+        run: |
+          forge fmt --check
+          forge build --sizes
+          forge test
+          python -m unittest discover
+          python verify.py
+          python mutate.py
+          python measure.py
       - name: Extended fuzz and invariant runs
         if: github.event_name == 'workflow_dispatch'
         run: FOUNDRY_PROFILE=deep forge test --fuzz-seed 6529
@@ -42,3 +52,12 @@ jobs:
           python -m pip install --only-binary=:all: -r tools/extended.txt
           python tools/prove.py
           python tools/ledger.py
+
+      - name: Extended renderer tests and independent EVM replay
+        if: github.event_name == 'workflow_dispatch'
+        working-directory: renderer
+        run: |
+          FOUNDRY_PROFILE=deep forge test --fuzz-seed 6529
+          forge build --force
+          python prove.py
+          python independent.py --seed 6529

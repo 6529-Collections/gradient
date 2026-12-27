@@ -1,0 +1,91 @@
+{
+  "src/GradientGIF.sol": {
+    "lines": [
+      130, 131, 132, 135, 136, 137, 138, 143, 144, 145, 146, 147, 149, 151,
+      153, 155, 156, 157, 162, 166, 167, 168, 170, 174, 175, 179, 185, 186,
+      187
+    ],
+    "functions": [
+      [130, "GradientGIF.part"],
+      [135, "GradientGIF.chunk"],
+      [143, "GradientGIF.returnImage"],
+      [162, "GradientGIF._copy"],
+      [174, "GradientGIF._size"],
+      [179, "GradientGIF._entry"]
+    ],
+    "branches": [
+      [131, 0], [136, 0], [153, 0], [167, 0]
+    ]
+  },
+  "src/GradientRenderer.sol": {
+    "lines": [
+      23, 24, 27, 28, 32, 33, 45, 46, 60, 66, 67, 68, 70, 72,
+      76, 77, 81, 82, 85, 86, 87, 100, 101, 102, 109, 110, 111, 112,
+      113, 114, 117, 118, 119, 120, 121, 122, 123, 124, 126
+    ],
+    "functions": [
+      [23, "GradientRenderer.resolveMode"],
+      [27, "GradientRenderer.supportsInterface"],
+      [32, "GradientRenderer.tokenJSON"],
+      [45, "GradientRenderer.originalJSON"],
+      [60, "GradientRenderer.metadata"],
+      [76, "GradientRenderer.gifPart"],
+      [81, "GradientRenderer.gifChunk"],
+      [85, "GradientRenderer._prefix"],
+      [100, "GradientRenderer._svgLink"],
+      [109, "GradientRenderer._decimal"],
+      [117, "GradientRenderer._self"]
+    ],
+    "branches": [
+      [66, 0], [67, 0], [68, 0], [86, 0], [101, 0], [110, 0],
+      [112, 0], [113, 0]
+    ]
+  },
+  "src/GradientSVG.sol": {
+    "lines": [
+      9, 10, 11, 12, 15, 16, 17, 18, 25, 33, 46, 47, 48, 49,
+      50, 51
+    ],
+    "functions": [
+      [9, "GradientSVG.draw"],
+      [46, "GradientSVG._color"]
+    ],
+    "branches": [
+      [11, 0], [15, 0], [50, 0]
+    ]
+  },
+  "src/RenderCompatibilityTest.sol": {
+    "lines": [
+      24, 25, 26, 27, 28, 29, 30, 31, 34, 35, 38, 39, 42, 43,
+      44, 47, 48, 49, 50, 53, 54, 55, 58, 59, 60, 63, 64, 65,
+      66, 69, 70, 73, 74, 75, 78, 79, 80, 92, 93, 98, 99, 100,
+      101, 102, 103, 104, 105, 106, 108, 111, 112, 113, 116, 117, 120, 121,
+      124, 125, 128, 129, 132, 133, 136, 137
+    ],
+    "functions": [
+      [24, "RenderCompatibilityTest.constructor"],
+      [34, "RenderCompatibilityTest.supportsInterface"],
+      [38, "RenderCompatibilityTest.totalSupply"],
+      [42, "RenderCompatibilityTest.balanceOf"],
+      [47, "RenderCompatibilityTest._bit"],
+      [53, "RenderCompatibilityTest.ownerOf"],
+      [58, "RenderCompatibilityTest.locked"],
+      [63, "RenderCompatibilityTest.burn"],
+      [69, "RenderCompatibilityTest.resolveMode"],
+      [73, "RenderCompatibilityTest.tokenURI"],
+      [78, "RenderCompatibilityTest.tokenJSON"],
+      [92, "RenderCompatibilityTest.contractURI"],
+      [98, "RenderCompatibilityTest._hex"],
+      [111, "RenderCompatibilityTest.getApproved"],
+      [116, "RenderCompatibilityTest.isApprovedForAll"],
+      [120, "RenderCompatibilityTest.approve"],
+      [124, "RenderCompatibilityTest.setApprovalForAll"],
+      [128, "RenderCompatibilityTest.transferFrom"],
+      [132, "RenderCompatibilityTest.safeTransferFrom.0"],
+      [136, "RenderCompatibilityTest.safeTransferFrom.1"]
+    ],
+    "branches": [
+      [25, 0], [43, 0], [48, 0], [50, 0], [64, 0]
+    ]
+  }
+}
