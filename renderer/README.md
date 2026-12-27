@@ -58,7 +58,9 @@ Its SHA-256 is `4dd234cbbf86852b983e05b9fc21caf0d12be2699d558d1cdfb89bbb81f5d2f2
 On December 27, 2026, OpenSea displayed the [static sample](https://opensea.io/item/ethereum/0x280284b22547a05aedfcd52f11ffa893364b480a/49)
 and played the [animated sample](https://opensea.io/item/ethereum/0x280284b22547a05aedfcd52f11ffa893364b480a/50).
 The samples use their own neutral documents and point to the renderer for
-the images. This observation covers those two pages at that time. A client
+the images. OpenSea read the JSON from the test collection itself. The test
+did not exercise a token URI that points to another contract for the full
+Gradient document. This observation covers those two pages at that time. A client
 can cache or resize the image. Other clients and future refreshes can differ.
 
 ## Verify the record

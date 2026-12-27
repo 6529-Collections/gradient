@@ -81,8 +81,8 @@ def gif_code(block):
 def exercise(rpc, codes, record):
     sender, = rpc("eth_accounts")
 
-    def send(account=sender, **tx):
-        txid = rpc("eth_sendTransaction", {**tx, "from": account, "gas": hex(15_000_000)})
+    def send(account=sender, gas=15_000_000, **tx):
+        txid = rpc("eth_sendTransaction", {**tx, "from": account, "gas": hex(gas)})
         for _ in range(100):
             receipt = rpc("eth_getTransactionReceipt", txid)
             if receipt:
@@ -151,6 +151,10 @@ def exercise(rpc, codes, record):
         image = read(source, call, 16_777_216 if i == 50 else 40_000)
         expected = gif if i == 50 else (ROOT / f"gradient-svg/{i:03}.svg").read_bytes()
         require(image == expected, f"media {i}")
+        if i == 50:
+            # Local Anvil only. A receipt measures actual gas, including intrinsic gas.
+            receipt = send(to=source, data=call, gas=16_777_216)
+            print(f'GIF metadata(50, "image") used {int(receipt["gasUsed"], 16):,} gas')
 
     for i, address in enumerate(parts):
         result = rpc("eth_call", {"to": renderer, "data": "0x17d7e9f5" + word(i)}, "latest")

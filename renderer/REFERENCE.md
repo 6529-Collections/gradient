@@ -12,14 +12,20 @@ The separate [test collection](src/RenderCompatibilityTest.sol) returns
 `web3://0x280284b22547a05aedfcd52f11ffa893364b480a/tokenJSON/50`
 for its animated sample. The document names the reader in the top-level
 `metadata_contract` field. Both paths then use the same call on the reader.
+The sample tests image delivery. A switch on the original NFT would also
+require the client to fetch the full Gradient JSON from a different contract.
 
-1. Resolve the [ERC-4804](https://ercs.ethereum.org/ERCS/erc-4804) URI in
+The links below pin the December 26, 2026 revision of the Ethereum ERCs.
+At that revision ERC-4804 and ERC-5192 were final. ERC-8048 and ERC-8493
+were drafts.
+
+1. Resolve the [ERC-4804](https://github.com/ethereum/ERCs/blob/ceb9c40e2f788b61ae8e4bf2f508f4d7d5844fff/ERCS/erc-4804.md) URI in
    automatic mode. Treat the decimal ID as a uint256 argument and parse
    the returned string as JSON.
-2. For [ERC-8493](https://ercs.ethereum.org/ERCS/erc-8493), the top-level
+2. For [ERC-8493](https://github.com/ethereum/ERCs/blob/ceb9c40e2f788b61ae8e4bf2f508f4d7d5844fff/ERCS/erc-8493.md), the top-level
    `image` field gives the lookup key. Its value specifies the media type,
    `onchain:image/svg+xml` or `onchain:image/gif`.
-3. On Ethereum, call [ERC-8048](https://ercs.ethereum.org/ERCS/erc-8048)
+3. On Ethereum, call [ERC-8048](https://github.com/ethereum/ERCs/blob/ceb9c40e2f788b61ae8e4bf2f508f4d7d5844fff/ERCS/erc-8048.md)
    `metadata(uint256,string)` on the named renderer with the same numeric ID
    and the exact key `image`. Decode one ABI byte array. Its contents are
    the file itself. No Base64 or HTTP request is necessary.
@@ -76,17 +82,19 @@ the assembled digest and reverts with `ImageMismatch()` on a mismatch.
 A failed part leaves other chunks and static works readable.
 
 The full ABI response contains 5,483,010 hex characters including `0x`.
-It took 16,067,919 gas in a local Anvil read. An RPC simulation charges the
-caller no ETH, but a provider can limit call gas or response size. Use
+The [local replay](TESTING.md) measured 16,067,919 gas for a direct call
+to `metadata(50, "image")` on Anvil. The receipt includes intrinsic gas.
+An RPC simulation costs no ETH. Providers can limit call gas or response size. Use
 [chunk recovery](README.md) in that case. A client that requires a single
-call must accept the full response. A contract calling the reader also has
-to pay for the returned data and its own memory expansion.
+call must accept the full response. Contracts that copy the result into
+memory pay for the copy and memory expansion too. Use `gifChunk` across
+separate calls to bound that cost.
 
 ## Test collection
 
 The test ERC-721 has two IDs, 49 and 50. Its constructor sets the holder
 and renderer permanently and emits `Transfer` from zero and `Locked` for
-each sample. Both samples follow [ERC-5192](https://eips.ethereum.org/EIPS/eip-5192).
+each sample. Both samples follow [ERC-5192](https://github.com/ethereum/ERCs/blob/ceb9c40e2f788b61ae8e4bf2f508f4d7d5844fff/ERCS/erc-5192.md).
 There are no further mints or metadata setters.
 
 | Methods | Behavior |

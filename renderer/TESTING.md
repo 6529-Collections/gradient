@@ -47,11 +47,19 @@ runtime hashes and compares event order, fields, sample metadata and locks.
 It installs fixture code for the GIF at the recorded addresses.
 
 Only on this local node, a copy of the original NFT switches to the
-reader's URI prefix. The client follows all 101 URIs, checks the display
+reader's URI prefix. A purpose-built test client parses
+all 101 URIs and calls the expected methods directly. It checks the display
 fields and compares the archive, SVGs and GIF byte for byte. It restores
 the recorded prefix and rechecks every ID. The gas budgets per call are
 50,000 for a display document, 40,000 for an SVG, 100,000 for one part
-and 16,777,216 for the full GIF.
+and 16,777,216 for the full GIF. This checks the contracts together.
+It does not test a third-party resolver or marketplace.
+
+To reproduce the GIF measurement, run `python verify.py` after the builds
+above. The replay also sends the same `metadata(50, "image")` call as a
+transaction on its disposable Anvil node under Osaka rules. It prints
+`gasUsed` from the receipt, including intrinsic gas. The measurement
+excludes any cost to copy the result into a calling contract.
 
 ## Rules and regression tests
 
@@ -104,6 +112,10 @@ unsatisfiable negation for each rule. It models arithmetic over integers.
 It does not prove the compiler, assembly or hash functions correct.
 
 ## Independent network checks
+
+Run `forge build` in the renderer directory first. Both commands below
+check the compiled artifacts before making any network calls. To recover
+the file without a build, use [recover.py](recover.py).
 
 Set `ETH_RPC_URL` to a trusted Ethereum mainnet endpoint. The release
 comparison needs historical state, batch requests and a response of about
