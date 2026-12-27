@@ -19,8 +19,6 @@ MATCH = "0xc4109843e0b7d514e4c093114b863f8e7d8d9a458c372cd51bfe526b588006c9"
 PINS = {
     FIRST: "836fb165d64f5f2fbe370fb59081b2a463eef77618b997a737464efffb616847",
     ALL: "a3f1c1550320b8c860d965eb78f4e0dd29cf1a93cfe13ec006a05e448d354eaf",
-    Path("deployments/collection.json"): "d2ccaf0e89d89bfcb3090ab54e4cd3a09b211609b0d51621005f0dbc690aa114",
-    Path("deployments/mainnet.json"): "4468a50d28734398aaf3cd6b33d5af6e415917912317e1f2598ce74d9cc06b9e",
 }
 
 
