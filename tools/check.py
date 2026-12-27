@@ -8,6 +8,7 @@ from pathlib import Path
 
 SOURCE = "contracts/6529Gradient.sol"
 ARTIFACT = "out/6529Gradient.sol/Gradient6529.json"
+PUBLICATION_END = 13373107
 GATEWAY = "https://6529.mypinata.cloud/ipfs/"
 PNGS = GATEWAY + "QmU2W7HPGBo1sKdUdvpUBoCbPSeCLtcPTv1ykSMPVrDDJJ/"
 SVGS = GATEWAY + "QmZi7smg9R38VuRmqXzSzPjWS5QBs4hC6nkVvm4S37i936/"
@@ -85,7 +86,7 @@ def check_history(records, deployment, snapshot):
     previous = (int(deployment["blockNumber"]), int(deployment["transactionIndex"]))
     for row in records:
         position = int(row["block"]), int(row["index"])
-        require(previous < position and position[0] <= snapshot["block"], "transaction order")
+        require(previous < position and position[0] <= PUBLICATION_END, "transaction order")
         previous = position
         require(row["hash"] not in hashes, "duplicate transaction")
         hashes.add(row["hash"])
@@ -104,6 +105,10 @@ def check_history(records, deployment, snapshot):
             and owners[-1] == snapshot["owner"].lower(), "administration history")
     require(len(prefixes) == 2 and prefixes[0] != prefixes[1]
             and prefixes[-1] == snapshot["baseURI"], "base URI history")
+    # Pin the ordered fields verified against the explorer, including each hash and UTC time.
+    require(digest(json.dumps(records, sort_keys=True).encode()) ==
+            "b122dac2f93d36388256e407ecebc1fb2873016972fb18b21435b4deb49709c6",
+            "publication record changed")
 
 
 def check_collection(snapshot, record):
@@ -128,7 +133,7 @@ def check_collection(snapshot, record):
             require(group["tokenData"] == ("SVG" if "svg" in meta else "Empty"), f"data {i}")
         covered.extend(ids)
     require(covered == list(range(101)), "catalogue ranges")
-    for fact in [snapshot["timestamp"], f"{snapshot['block']:,}",
+    for fact in [snapshot["timestamp"], f"{snapshot['block']:,}", f"{PUBLICATION_END:,}",
                  f"{counts['holderAddresses']} holder addresses", record["deployment"]["timestamp"]]:
         require(fact in doc, "catalogue fact: " + fact)
 
@@ -160,9 +165,21 @@ def check_docs(artifact, record):
 
 
 if __name__ == "__main__":
+    from distribution import check_distribution
+
+    # These are the original dated records. Later observations belong in separate files.
+    for name, expected in {
+        "collection": "d2ccaf0e89d89bfcb3090ab54e4cd3a09b211609b0d51621005f0dbc690aa114",
+        "mainnet": "4468a50d28734398aaf3cd6b33d5af6e415917912317e1f2598ce74d9cc06b9e",
+    }.items():
+        require(digest(Path(f"deployments/{name}.json").read_bytes()) == expected,
+                f"historical record changed: {name}")
+
     build, mainnet = read(ARTIFACT), read("deployments/mainnet.json")
     check_build(build, mainnet)
     check_art()
     check_collection(read("deployments/collection.json"), mainnet)
+    check_distribution()
     check_docs(build, mainnet)
-    print("Verified source, build, ABI, storage, publication history, 302 collection files, links and test map")
+    print("Verified source, build, ABI, storage, publication history, 302 collection files, "
+          "537 transfers, 81 sale prices, links and test map")
