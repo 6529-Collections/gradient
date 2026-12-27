@@ -11,7 +11,7 @@ The [test runtime](src/RenderCompatibilityTest.sol) SHA-256 is
 | Check | Recorded result | When |
 | --- | --- | --- |
 | [Build and replay](verify.py) | Both contracts reproduced, all 101 IDs and 112 pieces matched | PRs and main |
-| [Evidence checks](test_release.py) | 10 of 10 successful, including duplicate keys, changed blocks and stale ABI or storage | PRs and main |
+| [Evidence checks](test_release.py) | 11 of 11 successful, including output collisions, duplicate keys, changed blocks and stale ABI or storage | PRs and main |
 | [Solidity suites](test) | 25 of 25 successful | PRs and main |
 | [Coverage gate](measure.py) | 148/148 lines, 39/39 functions and 19/20 branch outcomes across four source files | PRs and main |
 | [Source mutations](mutate.py) | 10/10 detected | PRs and main |

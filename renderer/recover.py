@@ -37,11 +37,17 @@ def recover(block="finalized"):
     return gif
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="new GIF path")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    if args.output.exists() or args.output.is_symlink():
+        parser.error("output path already exists")
     data = recover()
     with args.output.open("xb") as stream:
         stream.write(data)
     print(sha(data))
+
+
+if __name__ == "__main__":
+    main()

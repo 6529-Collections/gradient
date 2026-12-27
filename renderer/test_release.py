@@ -3,6 +3,8 @@ import csv
 import json
 import re
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 import measure
@@ -77,6 +79,27 @@ class VerificationTests(unittest.TestCase):
                      codes[:-1] + [codes[-1][:-2]], [codes[1], codes[0]] + codes[2:]]:
             with self.assertRaises(ValueError):
                 recover.assemble(data, self.manifest)
+
+    def test_recovery_never_overwrites(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "output.gif"
+            path.write_bytes(b"existing")
+            with patch.object(recover, "recover") as fetch, patch("sys.stderr"):
+                with self.assertRaises(SystemExit) as error:
+                    recover.main([str(path)])
+                self.assertEqual(error.exception.code, 2)
+                fetch.assert_not_called()
+            self.assertEqual(path.read_bytes(), b"existing")
+
+            def concurrent_write():
+                path.write_bytes(b"other writer")
+                return b"download"
+
+            path.unlink()
+            with patch.object(recover, "recover", side_effect=concurrent_write):
+                with self.assertRaises(FileExistsError):
+                    recover.main([str(path)])
+            self.assertEqual(path.read_bytes(), b"other writer")
 
     def test_reorg(self):
         header = {"number": "0x1", "hash": "before"}
