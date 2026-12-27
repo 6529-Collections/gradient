@@ -6,6 +6,8 @@
     "CONTRIBUTING.md": "developer",
     ".github/**": "developer",
     "docs/testing/**": "developer",
+    "renderer/TESTING.md": "developer",
+    "renderer/REFERENCE.md": "solidity",
     "docs/testing.md": "developer",
     "docs/reporting.md": "developer",
     "docs/contract.md": "solidity",

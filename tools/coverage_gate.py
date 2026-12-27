@@ -14,11 +14,11 @@ MINT_FAILURES = {(780, 0), (796, 0), (797, 0)}
 EXPECTED = {"lines": (203, 147), "functions": (54, 40), "branches": (68, 46)}
 
 
-def parse(text):
+def parse(text, source=SOURCE):
     records = text.replace("\\", "/").split("end_of_record")
     require(not records[-1].strip(), "truncated report")
     sections = [s for s in records[:-1]
-                if f"SF:{SOURCE}" in s.splitlines()]
+                if f"SF:{source}" in s.splitlines()]
     require(len(sections) == 1, "missing or duplicate release coverage")
     rows = sections[0].strip().splitlines()
     require(sum(line.startswith("SF:") for line in rows) == 1, "malformed source record")
