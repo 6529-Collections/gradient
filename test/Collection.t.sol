@@ -3,7 +3,10 @@ pragma solidity 0.8.4;
 
 import { Base, Vm, Gradient6529 } from "./Base.sol";
 
-contract CollectionTest is Base {
+// Exercise creation inside the test so constructor changes produce a test result.
+contract IssuanceTest is Base {
+    function setUp() public override { }
+
     function test_GenesisAndLogs() public {
         vm.recordLogs();
         nft = new Gradient6529();
@@ -19,7 +22,9 @@ contract CollectionTest is Base {
             same(nft.tokenURI(id), "");
         }
     }
+}
 
+contract CollectionTest is Base {
     function test_IdentityAndInterfaces() public view {
         same(nft.name(), "6529 Gradient");
         same(nft.symbol(), "6529G");

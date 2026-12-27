@@ -29,7 +29,16 @@ jobs:
       - run: forge test
       - run: python tools/mutations.py
       - name: Coverage
-        run: FOUNDRY_PROFILE=lite forge coverage --report summary
+        run: python tools/coverage_gate.py
       - name: Extended fuzz and invariant runs
         if: github.event_name == 'workflow_dispatch'
-        run: FOUNDRY_PROFILE=deep forge test
+        run: FOUNDRY_PROFILE=deep forge test --fuzz-seed 6529
+      - name: Check mutations, symbolic rules and the independent ledger
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          forge build --force
+          python tools/check.py
+          python tools/campaign.py
+          python -m pip install --only-binary=:all: -r tools/extended.txt
+          python tools/prove.py
+          python tools/ledger.py

@@ -1,0 +1,167 @@
+[
+  {
+    "id": "51-omit-log",
+    "before": "emit OwnershipTransferred(address(0), msgSender);",
+    "after": ""
+  },
+  {
+    "id": "51-swap-addresses",
+    "before": "emit OwnershipTransferred(address(0), msgSender);",
+    "after": "emit OwnershipTransferred(msgSender, address(0));"
+  },
+  {
+    "id": "77-omit-log",
+    "before": "emit OwnershipTransferred(_owner, address(0));",
+    "after": ""
+  },
+  {
+    "id": "77-swap-addresses",
+    "before": "emit OwnershipTransferred(_owner, address(0));",
+    "after": "emit OwnershipTransferred(address(0), _owner);"
+  },
+  {
+    "id": "87-omit-log",
+    "before": "emit OwnershipTransferred(_owner, newOwner);",
+    "after": ""
+  },
+  {
+    "id": "87-swap-addresses",
+    "before": "emit OwnershipTransferred(_owner, newOwner);",
+    "after": "emit OwnershipTransferred(newOwner, _owner);"
+  },
+  {
+    "id": "608-next-id",
+    "before": "address owner = _owners[tokenId];",
+    "after": "address owner = _owners[tokenId + 1];"
+  },
+  {
+    "id": "667-next-id",
+    "before": "return _tokenApprovals[tokenId];",
+    "after": "return _tokenApprovals[tokenId + 1];"
+  },
+  {
+    "id": "677-omit-log",
+    "before": "emit ApprovalForAll(_msgSender(), operator, approved);",
+    "after": ""
+  },
+  {
+    "id": "677-swap-addresses",
+    "before": "emit ApprovalForAll(_msgSender(), operator, approved);",
+    "after": "emit ApprovalForAll(operator, _msgSender(), approved);"
+  },
+  {
+    "id": "744-next-id",
+    "before": "return _owners[tokenId] != address(0);",
+    "after": "return _owners[tokenId + 1] != address(0);"
+  },
+  {
+    "id": "801-balance-0",
+    "before": "_balances[to] += 1;",
+    "after": "_balances[to] += 0;"
+  },
+  {
+    "id": "801-balance-2",
+    "before": "_balances[to] += 1;",
+    "after": "_balances[to] += 2;"
+  },
+  {
+    "id": "802-next-id",
+    "before": "_owners[tokenId] = to;",
+    "after": "_owners[tokenId + 1] = to;"
+  },
+  {
+    "id": "804-omit-log",
+    "before": "emit Transfer(address(0), to, tokenId);",
+    "after": ""
+  },
+  {
+    "id": "804-swap-addresses",
+    "before": "emit Transfer(address(0), to, tokenId);",
+    "after": "emit Transfer(to, address(0), tokenId);"
+  },
+  {
+    "id": "825-balance-0",
+    "before": "_balances[owner] -= 1;",
+    "after": "_balances[owner] -= 0;"
+  },
+  {
+    "id": "825-balance-2",
+    "before": "_balances[owner] -= 1;",
+    "after": "_balances[owner] -= 2;"
+  },
+  {
+    "id": "826-next-id",
+    "before": "delete _owners[tokenId];",
+    "after": "delete _owners[tokenId + 1];"
+  },
+  {
+    "id": "828-omit-log",
+    "before": "emit Transfer(owner, address(0), tokenId);",
+    "after": ""
+  },
+  {
+    "id": "828-swap-addresses",
+    "before": "emit Transfer(owner, address(0), tokenId);",
+    "after": "emit Transfer(address(0), owner, tokenId);"
+  },
+  {
+    "id": "851-balance-0",
+    "before": "_balances[from] -= 1;",
+    "after": "_balances[from] -= 0;"
+  },
+  {
+    "id": "851-balance-2",
+    "before": "_balances[from] -= 1;",
+    "after": "_balances[from] -= 2;"
+  },
+  {
+    "id": "852-balance-0",
+    "before": "_balances[to] += 1;",
+    "after": "_balances[to] += 0;"
+  },
+  {
+    "id": "852-balance-2",
+    "before": "_balances[to] += 1;",
+    "after": "_balances[to] += 2;"
+  },
+  {
+    "id": "853-next-id",
+    "before": "_owners[tokenId] = to;",
+    "after": "_owners[tokenId + 1] = to;"
+  },
+  {
+    "id": "855-omit-log",
+    "before": "emit Transfer(from, to, tokenId);",
+    "after": ""
+  },
+  {
+    "id": "855-swap-addresses",
+    "before": "emit Transfer(from, to, tokenId);",
+    "after": "emit Transfer(to, from, tokenId);"
+  },
+  {
+    "id": "864-next-id",
+    "before": "_tokenApprovals[tokenId] = to;",
+    "after": "_tokenApprovals[tokenId + 1] = to;"
+  },
+  {
+    "id": "865-omit-log",
+    "before": "emit Approval(ERC721.ownerOf(tokenId), to, tokenId);",
+    "after": ""
+  },
+  {
+    "id": "865-swap-addresses",
+    "before": "emit Approval(ERC721.ownerOf(tokenId), to, tokenId);",
+    "after": "emit Approval(to, ERC721.ownerOf(tokenId), tokenId);"
+  },
+  {
+    "id": "991-next-id",
+    "before": "_tokenData[tokenId] = _data;",
+    "after": "_tokenData[tokenId + 1] = _data;"
+  },
+  {
+    "id": "996-next-id",
+    "before": "return _tokenData[tokenId];",
+    "after": "return _tokenData[tokenId + 1];"
+  }
+]

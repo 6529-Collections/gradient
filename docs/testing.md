@@ -1,7 +1,27 @@
-# Testing and maintenance
+# Gradient validation
+
+On December 27, 2026, the local checks used the [deployed release](verification.md)
+from [source revision befcfa2](https://github.com/6529-Collections/gradient/tree/befcfa2bf9575cfd8acd53a903e6d054e5528607).
+There is one contract version in scope. Before testing behavior, compare both
+the creation and runtime bytes with the [mainnet record](../deployments/mainnet.json).
+The runtime SHA-256 is `5b4fa617493cc45d34c4a21f8faed9ab1355c0340c7b0fcb224388123be4d0da`.
+These tests start from issuance on local EVMs. [Historical reads](verification.md)
+use separate RPC commands and recorded blocks.
+
+| Check | Local result | When it runs |
+| --- | --- | --- |
+| Build and unit suites | Exact match, 16 Solidity tests and 25 Python tests passed | PRs and main |
+| Coverage | All 147 required lines, 40 functions and 46 branch outcomes hit | PRs and main |
+| Selected mutations | 8 of 8 detected | PRs and main |
+| Extended Foundry | 50,000 fuzz cases and 512,000 handler calls | Manual |
+| Systematic mutations | 33 of 33 detected, no survivors | Manual |
+| Z3 ledger rules | Four proofs with 11 satisfiable examples | Manual |
+| Py-EVM ledger | Four sequences, 768 actions, 137 simulated burns | Manual |
+
+## Ordinary checks
 
 Use Foundry 1.7.1 and Python 3.12. The [configuration](../foundry.toml)
-pins the original compiler. The suite needs no Solidity submodules or Python
+pins the original compiler. The ordinary suite needs no Solidity submodules or Python
 packages. Once the compiler is available, the default checks work offline.
 
 ```sh
@@ -11,11 +31,10 @@ python tools/check.py
 python -m unittest discover -s tools
 forge test
 python tools/mutations.py
-FOUNDRY_PROFILE=lite forge coverage --report summary
-FOUNDRY_PROFILE=deep forge test
+python tools/coverage_gate.py
 ```
 
-The profile prefixes above use shell syntax. In PowerShell, set
+The profile prefix below uses shell syntax. In PowerShell, set
 `$env:FOUNDRY_PROFILE = "deep"` before `forge test` and remove the override
 with `Remove-Item Env:FOUNDRY_PROFILE` afterward.
 
@@ -35,8 +54,8 @@ with `Remove-Item Env:FOUNDRY_PROFILE` afterward.
 | [Historical comparison](../tools/mainnet.py) | Deployment events, runtime, supply, balances, URIs and on-chain data at the recorded block. Run separately with network access. |
 
 The [workflow](../.github/workflows/ci.yml) runs the offline checks on pull
-requests and main. Only manual dispatch adds the deep profile. There is no schedule.
-No workflow uses a signing key or deploys a contract.
+requests and main. Manual dispatch adds the extended checks.
+There is no schedule. The tests use no signing keys or public transactions.
 
 | Profile | Cases per fuzz test | Sequences | Calls per sequence |
 | --- | ---: | ---: | ---: |
@@ -50,17 +69,73 @@ sequence. Selecting a burned ID is a no-op. Any unexpected revert fails the
 run. Operator grants, administration and receiver behavior have separate
 focused tests.
 
-## Reading the results
+## Coverage requirements
 
-The initial deep run passed 16 tests with 50,000 generated fuzz cases and
-512,000 handler calls. All eight selected mutations were detected. The
-coverage report for the flattened file counted 147 of 203 lines. The remaining
-lines belong to unused context, address and hexadecimal helpers and the
-overridden base URI implementation. The report includes library code that
-the deployed contract does not call. The eight changes are a fixed sample,
-not a general mutation score.
+[The gate](../tools/coverage_gate.py) runs the lite profile and checks a fresh
+LCOV report against the [source inventory](../tools/coverage.json). It requires
+a hit for **each** included item. A missing file, changed inventory, duplicate
+item or inconsistent total fails the run. The whole flattened file recorded
+147/203 lines, 40/54 functions and 46/68 branch outcomes. Foundry also
+reported 122/181 statements. Statement counts are informational.
 
-To reproduce a failure, run `forge test --match-test testFuzz_BurnAndEvents -vvvv`
+The denominator excludes unused context lines 21–24, address helpers
+144–279, hexadecimal helpers 319–345 and the overridden base URI function
+643–645 in the [original source](../contracts/6529Gradient.sol). Three further
+outcomes at lines 780, 796 and 797 would require a rejecting receiver, zero
+recipient or duplicate mint. The original constructor sends consecutive IDs
+to a fixed nonzero account without code. There is no later mint function.
+Foundry measures source locations. It does not count every EVM path.
+
+## Extended checks
+
+Run these from the root after ordinary checks in a Python 3.12 virtual
+environment. The [dependency file](../tools/extended.txt) pins the direct
+packages. Installation needs network access or a local wheel cache.
+
+```sh
+FOUNDRY_PROFILE=deep forge test --fuzz-seed 6529
+forge build --force
+python tools/check.py
+python tools/campaign.py
+python -m pip install --only-binary=:all: -r tools/extended.txt
+python tools/prove.py
+python tools/ledger.py
+```
+
+[The campaign](../tools/campaign.py) regenerates the [33 changes](../tools/mutants.json)
+from the release. It drops each event and swaps its address fields in separate
+runs, changes each balance step to zero and two, and shifts each holder,
+approval and data mapping index by one. It runs 15 unit and fuzz tests with
+seed 6529 on the original, then changes one site per temporary build.
+One mint change prevents normal setup. It runs against a separate baseline
+and a test that constructs the collection inside its own body.
+
+Each change must fail its designated test. The score is detections divided
+by 33 and the floor is 33/33. The runner prints failing tests and survivors.
+A build error, timeout, failed setup or missing result stops the campaign.
+This score applies only to these operators. The eight ordinary checks
+remain separate.
+
+[The Z3 model](../tools/prove.py) interprets the balance and holder writes
+in the pinned mint, transfer and burn bodies. It unrolls 101 mints and
+checks an arbitrary account, selected ID and distinct second ID. It checks
+balance changes, ownership, preservation of other IDs and conservation of
+live IDs plus burns. Every proof requires satisfiable examples, including
+a transfer to the same holder, and an unsatisfiable negation. It assumes
+valid initial counts, successful calls, integer arithmetic and no intervening
+callback. It does not model authorization, compiler output or all EVM effects.
+
+[The Python runner](../tools/ledger.py) executes the verified creation bytes
+in Py-EVM under London rules and checks the installed runtime. A separate
+ledger tracks five accounts, individual approvals, operators and burns.
+After each action it reads the selected ID and all five balances. It checks
+all 101 IDs and all operator pairs at both ends of each sequence. The runner
+uses local messages with account recipients. Foundry covers receiver callbacks.
+Replay a sequence with `python tools/ledger.py --seed 6530 --sequences 1 --steps 192`.
+The default seeds are 6529 through 6532. The runner reports the seed and
+zero-based step on a mismatch. The full run requires every action class.
+
+To reproduce a Foundry failure, run `forge test --match-test testFuzz_BurnAndEvents -vvvv`
 with the failing test name and the original profile. Retain the failing seed
 or sequence. Compare the result with the [contract reference](contract.md)
 before changing a test. The model covers a finite set of actors and actions.
