@@ -22,6 +22,8 @@ recorded block. The other 100 works each matched a local SVG byte for byte.
 
 - [Collection history](docs/collection.md) covers issuance, the artwork index,
   the 2021 publication transactions and the [supply snapshot](deployments/collection.json).
+- [Distribution and transfers](docs/distribution.md) traces all 101 works from
+  mint through December 27, 2026, including 81 first sales and 13 Dutch auction refunds.
 - [Token inventory](deployments/gradient-inventory.csv) lists local files and
   IPFS addresses for each work. Run `python tools/inventory.py` to verify them offline.
 - [Source](contracts/6529Gradient.sol) and [verification](docs/verification.md)

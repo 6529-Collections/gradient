@@ -25,6 +25,7 @@ with `Remove-Item Env:FOUNDRY_PROFILE` afterward.
 | --- | --- |
 | [Reproducible build](verification.md) | Source, compiler inputs, creation and runtime bytes, ABI and storage |
 | [Collection inventory](../tools/check.py) | All IDs, trait and file conventions, the GIF exception and byte digests |
+| [Distribution](distribution.md) | Replay of 537 transfers, first recipients, final holders, settlement prices, fees and refunds |
 | [Behavior map](contract.md) | Each compiled method has a signature in the reference. Every named Solidity test maps to a rule. Local documentation links resolve. |
 | [Unit and fuzz suites](../test) | Mint order, interfaces, permissions, metadata isolation, transfers, burns, event order and receiver callbacks |
 | [Stateful model](../test/Lifecycle.t.sol) | An independent ledger tracks three accounts, individual approvals and burns across sequences. Live balances plus burns must equal 101. |

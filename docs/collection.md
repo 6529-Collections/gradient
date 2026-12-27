@@ -3,6 +3,7 @@
 One Ethereum transaction created all 101 works. Publication took place over
 the next two days. The contract records the original mint and the artwork
 separately, so the mint date alone cannot tell you when the SVGs appeared.
+The [distribution record](distribution.md) follows each work after mint.
 
 ## Catalogue
 

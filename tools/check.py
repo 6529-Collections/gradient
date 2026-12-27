@@ -85,7 +85,7 @@ def check_history(records, deployment, snapshot):
     previous = (int(deployment["blockNumber"]), int(deployment["transactionIndex"]))
     for row in records:
         position = int(row["block"]), int(row["index"])
-        require(previous < position and position[0] <= snapshot["block"], "transaction order")
+        require(previous < position and position[0] <= 13373107, "transaction order")
         previous = position
         require(row["hash"] not in hashes, "duplicate transaction")
         hashes.add(row["hash"])
@@ -104,6 +104,10 @@ def check_history(records, deployment, snapshot):
             and owners[-1] == snapshot["owner"].lower(), "administration history")
     require(len(prefixes) == 2 and prefixes[0] != prefixes[1]
             and prefixes[-1] == snapshot["baseURI"], "base URI history")
+    # Pin the ordered fields verified against the explorer, including each hash and UTC time.
+    require(digest(json.dumps(records, sort_keys=True).encode()) ==
+            "b122dac2f93d36388256e407ecebc1fb2873016972fb18b21435b4deb49709c6",
+            "publication record changed")
 
 
 def check_collection(snapshot, record):
@@ -160,9 +164,12 @@ def check_docs(artifact, record):
 
 
 if __name__ == "__main__":
+    from distribution import check_distribution
+
     build, mainnet = read(ARTIFACT), read("deployments/mainnet.json")
     check_build(build, mainnet)
     check_art()
     check_collection(read("deployments/collection.json"), mainnet)
+    check_distribution()
     check_docs(build, mainnet)
     print("Verified source, build, ABI, storage, publication history, 302 collection files, links and test map")
