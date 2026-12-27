@@ -2,7 +2,7 @@
 
 **6529 Gradient was the original 6529 NFT.** 6529er, the artist who designed
 the 6529 logo, made 101 variations of it, from white to black. The idea was
-to give the earliest believers in an open metaverse a [flag to fly](https://fatesensation.com/wp-content/uploads/2025/11/20251105-The-Memes-SZN13-Artist-Brief.pdf#page=14).
+to give the earliest believers a [flag to fly](https://fatesensation.com/wp-content/uploads/2025/11/20251105-The-Memes-SZN13-Artist-Brief.pdf#page=14).
 
 On October 5, 2021, three minutes after the [mint](docs/collection.md),
 punk6529 began a 100-post thread called
