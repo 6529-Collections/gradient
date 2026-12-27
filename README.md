@@ -22,6 +22,8 @@ recorded block. The other 100 works each matched a local SVG byte for byte.
 
 - [Collection history](docs/collection.md) covers issuance, the artwork index,
   the 2021 publication transactions and the [supply snapshot](deployments/collection.json).
+- [Token inventory](deployments/gradient-inventory.csv) lists local files and
+  IPFS addresses for each work. Run `python tools/inventory.py` to verify them offline.
 - [Source](contracts/6529Gradient.sol) and [verification](docs/verification.md)
   explain how to reproduce both exact bytecode matches and repeat the historical reads.
 - [Contract reference](docs/contract.md) covers permissions, events and all

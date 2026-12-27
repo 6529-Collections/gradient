@@ -104,5 +104,14 @@ post-burn or new-administrator snapshot.
 
 The [art manifest](../deployments/art.json) anchors 302 local files to the
 [original release](https://github.com/6529-Collections/gradient/tree/ca1ede60dd799bc17c14a4abcdc867fb6914dcb9).
-Path and hash checks detect local changes. They cannot confirm what a gateway
-serves or how long the off-chain files remain available.
+From the repository root, run `python tools/inventory.py` with Python 3.12.
+The [verifier](../tools/inventory.py) checks each file against the manifest
+and rebuilds the four IPFS directory identifiers (CIDv0) from the local bytes.
+It uses the original UnixFS layout with 256 KiB chunks and DAG-PB nodes.
+It compares the metadata directory with the recorded base URI and the PNG,
+SVG and GIF directories with the addresses in the metadata.
+
+The command also checks the [token inventory](../deployments/gradient-inventory.csv)
+byte for byte. ID 50 has two empty SVG fields because its only image is a GIF.
+Use `python tools/inventory.py --write` to regenerate the CSV after the file
+and CID checks pass. These offline checks cannot confirm gateway availability.

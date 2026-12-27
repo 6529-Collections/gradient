@@ -1,9 +1,33 @@
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from check import ARTIFACT, check_build, check_collection, check_history, digest, publication_rows, read
 from history import abi_string, calldata, compare
+from inventory import INVENTORY, verify_inventory, verify_roots
 from mainnet import ADMIN, TRANSFER, census, read_batch, replay, string_result, word
+
+
+class InventoryTests(unittest.TestCase):
+    def test_committed_inventory(self):
+        verify_inventory()
+
+    def test_stale_csv_requires_explicit_write(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "inventory.csv"
+            path.write_bytes(b"stale")
+            with patch("inventory.INVENTORY", path):
+                with self.assertRaisesRegex(ValueError, "differs"):
+                    verify_inventory()
+                self.assertEqual(path.read_bytes(), b"stale")
+                verify_inventory(write=True)
+                self.assertEqual(path.read_bytes(), INVENTORY.read_bytes())
+
+    def test_wrong_metadata_root(self):
+        with patch("inventory.read", return_value={"baseURI": "https://example.invalid/ipfs/wrong/"}):
+            with self.assertRaisesRegex(ValueError, "gradient-json CID mismatch"):
+                verify_roots()
 
 
 class BuildTests(unittest.TestCase):
