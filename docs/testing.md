@@ -1,7 +1,7 @@
 # Gradient validation
 
 On December 27, 2026, the local checks used the [deployed release](verification.md)
-from [source revision befcfa2](https://github.com/6529-Collections/gradient/tree/befcfa2bf9575cfd8acd53a903e6d054e5528607).
+from [source revision befcfa2](https://github.com/6529-Collections/6529-gradient/tree/befcfa2bf9575cfd8acd53a903e6d054e5528607).
 There is one contract version in scope. Before testing behavior, compare both
 the creation and runtime bytes with the [mainnet record](../deployments/mainnet.json).
 The runtime SHA-256 is `5b4fa617493cc45d34c4a21f8faed9ab1355c0340c7b0fcb224388123be4d0da`.

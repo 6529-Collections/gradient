@@ -1,6 +1,6 @@
 # Contributing and reporting
 
-You can report an error in the public record by [opening an issue](https://github.com/6529-Collections/gradient/issues)
+You can report an error in the public record by [opening an issue](https://github.com/6529-Collections/6529-gradient/issues)
 or sending a focused pull request. Include the affected ID or contract call, chain,
 block number and hash, transaction or file, expected result and observation.
 Describe any RPC or gateway limitations. An unavailable endpoint alone cannot
@@ -11,7 +11,7 @@ sharing details. Keep provider keys, signing material and raw logs out of
 reports, issues and commits.
 
 Preserve the original contract and collection files. Investigate mismatches
-against the [original release](https://github.com/6529-Collections/gradient/tree/ca1ede60dd799bc17c14a4abcdc867fb6914dcb9)
+against the [original release](https://github.com/6529-Collections/6529-gradient/tree/ca1ede60dd799bc17c14a4abcdc867fb6914dcb9)
 or [Ethereum record](verification.md) before changing a snapshot. Run
 formatting only on `test`. Sign off commits with `git commit -s` and include
 the affected rule and [checks](testing.md) in the pull request.
