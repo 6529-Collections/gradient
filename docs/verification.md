@@ -103,7 +103,7 @@ post-burn or new-administrator snapshot.
 ## Scope of the file checks
 
 The [art manifest](../deployments/art.json) anchors 302 local files to the
-[original release](https://github.com/6529-Collections/gradient/tree/ca1ede60dd799bc17c14a4abcdc867fb6914dcb9).
+[original release](https://github.com/6529-Collections/6529-gradient/tree/ca1ede60dd799bc17c14a4abcdc867fb6914dcb9).
 From the repository root, run `python tools/inventory.py` with Python 3.12.
 The [verifier](../tools/inventory.py) checks each file against the manifest
 and rebuilds the four IPFS directory identifiers (CIDv0) from the local bytes.
