@@ -34,10 +34,6 @@ python tools/mutations.py
 python tools/coverage_gate.py
 ```
 
-The profile prefix below uses shell syntax. In PowerShell, set
-`$env:FOUNDRY_PROFILE = "deep"` before `forge test` and remove the override
-with `Remove-Item Env:FOUNDRY_PROFILE` afterward.
-
 ## What each check proves
 
 | Check | Scope |
@@ -102,6 +98,12 @@ python tools/prove.py
 python tools/ledger.py
 ```
 
+The profile prefix above uses shell syntax. In PowerShell, set
+`$env:FOUNDRY_PROFILE = "deep"` before the Foundry test command and remove the
+override with `Remove-Item Env:FOUNDRY_PROFILE` afterward. The local deep
+Foundry suite took 106 seconds. The workflow allows 45 minutes for a manual
+run including package installation and 15 minutes for ordinary runs.
+
 [The campaign](../tools/campaign.py) regenerates the [33 changes](../tools/mutants.json)
 from the release. It drops each event and swaps its address fields in separate
 runs, changes each balance step to zero and two, and shifts each holder,
@@ -128,7 +130,8 @@ callback. It does not model authorization, compiler output or all EVM effects.
 [The Python runner](../tools/ledger.py) executes the verified creation bytes
 in Py-EVM under London rules and checks the installed runtime. A separate
 ledger tracks five accounts, individual approvals, operators and burns.
-After each action it reads the selected ID and all five balances. It checks
+After each action it reads the selected ID and all five balances.
+Their sum plus the burn count must equal 101. It checks
 all 101 IDs and all operator pairs at both ends of each sequence. The runner
 uses local messages with account recipients. Foundry covers receiver callbacks.
 Replay a sequence with `python tools/ledger.py --seed 6530 --sequences 1 --steps 192`.

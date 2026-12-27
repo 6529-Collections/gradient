@@ -62,6 +62,7 @@ def exercise(seed, steps):
         else:
             require(result.is_success, label)
         require(result.output == returns, label)
+        return result.output
 
     def token(i):
         if holders[i] == ZERO:
@@ -114,9 +115,12 @@ def exercise(seed, steps):
             approvals[i] = ZERO
         counts[action] += 1
         token(i)
+        supply = 0
         for actor in ACTORS:
-            call("balanceOf(address)", actor, returns=encode(["uint256"], [holders.count(actor)]))
-        require(holders.count(ZERO) == counts["burn"], f"supply {seed} {step}")
+            expected = encode(["uint256"], [holders.count(actor)])
+            raw = call("balanceOf(address)", actor, returns=expected)
+            supply += int.from_bytes(raw, "big")
+        require(supply + counts["burn"] == 101, f"supply {seed} {step}")
     census()
     print(f"seed {seed}: {dict(sorted(counts.items()))}")
     return counts
