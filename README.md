@@ -63,7 +63,8 @@ the metadata and on-chain data.
 - [Contract reference](docs/contract.md) covers permissions, events and all
   20 calls. [Reading a Gradient](docs/reading.md) shows how to use the
   [ABI](abi/Gradient6529.json) and find each file.
-- [Testing](docs/testing.md) covers reproduction and limitations.
+- [Validation results](docs/testing.md) cover the deployed version, coverage
+  requirements, manual campaigns and limits.
   [Contributing and reporting](docs/reporting.md) explains how to request a correction.
 
 With Foundry 1.7.1 and Python 3.12, run the following from the checkout root.
