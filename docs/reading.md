@@ -51,7 +51,10 @@ cast call "$reader" 'metadata(uint256,string)(bytes)' 49 image --block 26724616 
 python -c '
 import hashlib, json, sys
 from pathlib import Path
-data = bytes.fromhex(sys.stdin.read().strip().removeprefix("0x"))
+result = sys.stdin.read().strip()
+if not result:
+    raise SystemExit("No RPC output. Check the endpoint and archive access.")
+data = bytes.fromhex(result.removeprefix("0x"))
 expected = json.loads(Path("deployments/art.json").read_text())["gradient-svg/049.svg"]
 if hashlib.sha256(data).hexdigest() != expected:
     raise SystemExit("Unexpected SVG bytes")

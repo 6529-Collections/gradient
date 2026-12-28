@@ -9,6 +9,7 @@
 | [`0x0C58Ef43fF3032005e472cB5709f8908aCb00205`](https://etherscan.io/address/0x0C58Ef43fF3032005e472cB5709f8908aCb00205) | Original collection, ownership and live token URIs |
 | [`0xb1730D9BEC5DC18C52A0c425A7bC7e499c1Deb4F`](https://etherscan.io/address/0xb1730D9BEC5DC18C52A0c425A7bC7e499c1Deb4F) | [Reader ABI](deployments/GradientRenderer.abi.json), IDs 0–100 |
 | [`0x280284B22547A05AEdFCd52f11fFA893364b480A`](https://etherscan.io/address/0x280284B22547A05AEdFCd52f11fFA893364b480A) | [Test collection ABI](deployments/RenderCompatibilityTest.abi.json), two retired samples |
+| [`0xeD05a625EB18b99e7e87d333161760EA22280f9c`](https://etherscan.io/address/0xeD05a625EB18b99e7e87d333161760EA22280f9c) | [Metadata Path Test - No Value](COMPATIBILITY.md), two retired samples |
 
 ## Read a work
 
