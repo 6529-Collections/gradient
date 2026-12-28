@@ -116,7 +116,7 @@ def check_collection(snapshot, record):
     counts = snapshot["supply"]
     require(counts["issued"] == counts["outstanding"] == 101 and counts["burned"] == 0
             and 0 < counts["holderAddresses"] <= counts["outstanding"], "collection supply")
-    doc = Path("docs/collection.md").read_text(encoding="utf8")
+    doc = Path("README.md").read_text(encoding="utf8")
     covered = []
     for group in snapshot["groups"]:
         first, last = group["first"], group["last"]
@@ -133,29 +133,72 @@ def check_collection(snapshot, record):
             require(group["tokenData"] == ("SVG" if "svg" in meta else "Empty"), f"data {i}")
         covered.extend(ids)
     require(covered == list(range(101)), "catalogue ranges")
+    catalogue = Path("CATALOGUE.md").read_text(encoding="utf8")
     for fact in [snapshot["timestamp"], f"{snapshot['block']:,}", f"{PUBLICATION_END:,}",
                  f"{counts['holderAddresses']} holder addresses", record["deployment"]["timestamp"]]:
-        require(fact in doc, "catalogue fact: " + fact)
+        require(fact in catalogue, "catalogue fact: " + fact)
+
+
+def check_catalogue(doc, transfers):
+    from distribution import MUSEUM
+
+    gallery, separator, ledger = doc.partition("## Provenance\n")
+    require(separator, "missing provenance")
+    ids = list(range(101))
+    labels = re.findall(r"\[(?:Gradient )?#(\d+)\]\(gradient-json/(\d+)\)", gallery)
+    require(labels == [(str(i), str(i)) for i in ids], "catalogue metadata")
+    images = re.findall(r"!\[.*?\]\(([^)]+)\)", gallery)
+    require(images == ["gradient-gif/050.gif" if i == 50 else f"gradient-image/{i:03}.png"
+                       for i in ids], "catalogue images")
+
+    entries = [line.strip("|").split("|") for line in ledger.splitlines() if line.startswith("| [#")]
+    require(len(entries) == len(transfers) == len(ids), "catalogue transfer count")
+    for i, (cells, row) in enumerate(zip(entries, sorted(transfers, key=lambda x: int(x["token"])))):
+        require(len(cells) == 7 and row["token"] == str(i), f"catalogue ID {i}")
+        token, date, kind, gross, recipient, later, holder = (c.strip() for c in cells)
+        price = f'{row["price"]} {row["currency"]}' if row["price"] else "—"
+        require(token == f"[#{i}](gradient-json/{i})"
+                and date == f'[{row["utc"][:10]}]({row["etherscan"]})'
+                and kind == row["type"] and gross == price and later == row["later_transfers"],
+                f"catalogue settlement {i}")
+        for link, key in [(recipient, "recipient"), (holder, "owner_at_block_26722319")]:
+            addr = row[key]
+            label = "6529 Museum" if addr == MUSEUM else f"{addr[:6]}…{addr[-4:]}"
+            require(link == f"[{label}](https://etherscan.io/address/{addr})",
+                    f"catalogue {key} {i}")
+
+
+def check_links(page):
+    for link in re.findall(r"\]\(([^)]+)\)", page.read_text(encoding="utf8")):
+        if link.startswith("https://"):
+            continue
+        path, _, fragment = link.partition("#")
+        target = page.parent / path if path else page
+        require(target.exists(), f"{page}: {link}")
+        if fragment:
+            headings = re.findall(r"^#{1,6} (.+)$", target.read_text(encoding="utf8"), re.M)
+            anchors = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
+            require(fragment in anchors, f"{page}: {link}")
 
 
 def check_docs(artifact, record):
-    pages = [Path("README.md"), *Path("docs").rglob("*.md"), *Path("renderer").glob("*.md")]
+    pages = [*Path(".").glob("*.md"), *Path("docs").rglob("*.md"), *Path("renderer").glob("*.md")]
     for page in pages:
-        for link in re.findall(r"\]\(([^)]+)\)", page.read_text(encoding="utf8")):
-            if not link.startswith("https://"):
-                require((page.parent / link).exists(), f"{page}: {link}")
-    spec = Path("docs/contract.md").read_text(encoding="utf8")
+        check_links(page)
+    testing = Path("TESTING.md").read_text(encoding="utf8")
     tests = "\n".join(p.read_text(encoding="utf8") for p in Path("test").glob("*.t.sol"))
     functions = set(re.findall(r"function ((?:test|invariant_)\w+)\(", tests))
-    cited = set(re.findall(r"`((?:test|invariant_)\w+)`", spec))
+    behavior = testing.partition("### Behavior and tests\n")[2].partition("\n##")[0]
+    cited = set(re.findall(r"`((?:test|invariant_)\w+)`", behavior))
     require(cited == functions, f"test map: {cited ^ functions}")
-    verification = Path("docs/verification.md").read_text(encoding="utf8")
+    verification = Path("VERIFICATION.md").read_text(encoding="utf8")
     for fact in [record["sourceSha256"], record["runtime"]["sha256"],
                  record["creation"]["sha256"], record["deployment"]["transactionHash"],
                  record["compilation"]["compilerVersion"]]:
         require(fact in verification, "verification record: " + fact)
-    for method in artifact["methodIdentifiers"]:
-        require(f"`{method}`" in spec, f"undocumented method: {method}")
+    selectors = verification.partition("### Function selectors\n")[2].partition("\n##")[0]
+    for method, selector in artifact["methodIdentifiers"].items():
+        require(f"| `{method}` | `0x{selector}` |" in selectors, f"undocumented method: {method}")
     intro = Path("README.md").read_text(encoding="utf8")
     snap = read("deployments/collection.json")
     for fact in [record["address"], f"{snap['block']:,}",
@@ -165,7 +208,7 @@ def check_docs(artifact, record):
 
 
 if __name__ == "__main__":
-    from distribution import check_distribution
+    from distribution import FIRST, check_distribution, rows
 
     # These are the original dated records. Later observations belong in separate files.
     for name, expected in {
@@ -180,6 +223,7 @@ if __name__ == "__main__":
     check_art()
     check_collection(read("deployments/collection.json"), mainnet)
     check_distribution()
+    check_catalogue(Path("CATALOGUE.md").read_text(encoding="utf8"), rows(FIRST))
     check_docs(build, mainnet)
     print("Verified source, build, ABI, storage, publication history, 302 collection files, "
-          "537 transfers, 81 sale prices, links and test map")
+          "537 transfers, 81 sale prices, catalogue, links and test map")

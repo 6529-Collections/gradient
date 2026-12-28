@@ -5,15 +5,8 @@
     "AGENTS.md": "developer",
     "CONTRIBUTING.md": "developer",
     ".github/**": "developer",
-    "docs/testing/**": "developer",
-    "renderer/TESTING.md": "developer",
-    "renderer/REFERENCE.md": "solidity",
-    "docs/testing.md": "developer",
-    "docs/reporting.md": "developer",
-    "docs/contract.md": "solidity",
-    "docs/spec/**": "solidity",
-    "docs/audit/**": "solidity",
-    "docs/architecture.md": "solidity",
+    "TESTING.md": "developer",
+    "VERIFICATION.md": "solidity",
     "SECURITY.md": "solidity"
   },
   "include": ["**/*.md"]

@@ -28,24 +28,24 @@ At [block 26,728,840](https://etherscan.io/block/26728840) on December 28, 2026,
 
 ## Table of contents
 
-1. [Motivation][motivation]
-2. [The collection][collection] · [All 101 works][catalogue]
-3. [Specification][spec] · [Initial state][initial] · [State transitions][transitions] · [Invariants][invariants]
-4. [Metadata and rendering][metadata] · [Reconstructing #50][gif]
-5. [Rationale][rationale]
-6. [Genesis and distribution][history] · [Auction settlements][sales] · [Supply and ownership][census]
-7. [Gradient in the 6529 protocol][protocol]
-8. [Backwards compatibility][compatibility]
-9. [Test cases][cases] · [Read a token][read] · [Recover the artwork][recovery]
-10. [Reference implementations and verification][verification]
-11. [Security considerations][security]
-12. [Corrections and licensing][licensing]
+1. [Motivation](#motivation)
+2. [The collection](#the-collection)
+3. [Specification](#specification)
+4. [Metadata and rendering](#metadata-and-rendering)
+5. [Rationale](#rationale)
+6. [Genesis and distribution](#genesis-and-distribution)
+7. [Gradient in the 6529 protocol](#gradient-in-the-6529-protocol)
+8. [Backwards compatibility](#backwards-compatibility)
+9. [Test cases](#test-cases)
+10. [Reference implementations and verification](#reference-implementations-and-verification)
+11. [Security considerations](#security-considerations)
+12. [Corrections and licensing](#corrections-and-licensing)
 
 ## Motivation
 
 The idea was to give the earliest believers in 6529 a [flag to fly](https://fatesensation.com/wp-content/uploads/2025/11/20251105-The-Memes-SZN13-Artist-Brief.pdf#page=14).
 
-On October 5, 2021, three minutes after the [mint](https://etherscan.io/tx/0x51dd94e11a593be96e7be2e41e9c2da4ad9b5a1e4f17ba8541a56644a1f8c264), punk6529 began a [100-post thread](https://x.com/punk6529/status/1445468399656595456). Gradient first appeared by name in post 84. The four examples were #0, #33, #67 and #100.
+On October 5, 2021, three minutes after the [mint](https://etherscan.io/tx/0x51dd94e11a593be96e7be2e41e9c2da4ad9b5a1e4f17ba8541a56644a1f8c264), punk6529 began a [100-post thread](https://x.com/punk6529/status/1445468399656595456). Gradient first appeared by name in post 84. The four examples were #0, #33, #67 and #100. Post 85 described preserving the works on Ethereum and IPFS. Post 86 reserved #0 for the 6529 Museum.
 
 There was no roadmap, no governance token and no promise of future benefits. [Post 87](https://threadreaderapp.com/thread/1445468399656595456.html) gave the entire case for buying one.
 
@@ -53,16 +53,16 @@ There was no roadmap, no governance token and no promise of future benefits. [Po
 
 The description field in [every Gradient](gradient-json) is blank.
 
-Total Days Held (TDH) came later. By December 2026, a Gradient carried the [highest base TDH rate][protocol] of any NFT in the 6529 network.
+Total Days Held (TDH) came later. By December 2026, a Gradient carried the [highest base TDH rate](#gradient-in-the-6529-protocol) of any NFT in the 6529 network.
 
 ## The collection
 
-The [launch thread](docs/collection.md) described 100 shades. Post 89 singled out #50. It moves. The mint receipt records 101 IDs. The original metadata identifies 100 still works and one animation.
+The launch thread described 100 shades. Post 89 singled out #50. It moves. The mint receipt records 101 IDs. The original metadata identifies 100 still works and one animation.
 
 | ID | Count | Background | Original display file | Original contract data at block 26,728,840 |
 | --- | ---: | --- | --- | --- |
 | 0–49 | 50 | White | PNG | SVG |
-| 50 | 1 | Black and white | GIF | Empty string |
+| 50 | 1 | Black and White | GIF | Empty |
 | 51–100 | 50 | Black | PNG | SVG |
 
 For a still work with ID `i`, the red, green and blue channels of the symbol have the same value.
@@ -73,104 +73,7 @@ channel(i) = floor((255 × i + 50) / 100)
 
 The symbol gets lighter at each step. [#49](gradient-svg/049.svg) uses `#7d7d7d` on white. [#51](gradient-svg/051.svg) uses `#828282` on black. The background changes between them.
 
-### All 101 works
-
-<details>
-<summary>Show the full sequence, from #0 through #100</summary>
-
-Select a number to read the original metadata for that work. The [standalone catalogue](docs/catalogue.md) shows the same sequence.
-
-#### White ground · #0–49
-
-| [#0](gradient-json/0) | [#1](gradient-json/1) | [#2](gradient-json/2) | [#3](gradient-json/3) | [#4](gradient-json/4) |
-| --- | --- | --- | --- | --- |
-| ![Gradient 0](gradient-image/000.png) | ![Gradient 1](gradient-image/001.png) | ![Gradient 2](gradient-image/002.png) | ![Gradient 3](gradient-image/003.png) | ![Gradient 4](gradient-image/004.png) |
-
-| [#5](gradient-json/5) | [#6](gradient-json/6) | [#7](gradient-json/7) | [#8](gradient-json/8) | [#9](gradient-json/9) |
-| --- | --- | --- | --- | --- |
-| ![Gradient 5](gradient-image/005.png) | ![Gradient 6](gradient-image/006.png) | ![Gradient 7](gradient-image/007.png) | ![Gradient 8](gradient-image/008.png) | ![Gradient 9](gradient-image/009.png) |
-
-| [#10](gradient-json/10) | [#11](gradient-json/11) | [#12](gradient-json/12) | [#13](gradient-json/13) | [#14](gradient-json/14) |
-| --- | --- | --- | --- | --- |
-| ![Gradient 10](gradient-image/010.png) | ![Gradient 11](gradient-image/011.png) | ![Gradient 12](gradient-image/012.png) | ![Gradient 13](gradient-image/013.png) | ![Gradient 14](gradient-image/014.png) |
-
-| [#15](gradient-json/15) | [#16](gradient-json/16) | [#17](gradient-json/17) | [#18](gradient-json/18) | [#19](gradient-json/19) |
-| --- | --- | --- | --- | --- |
-| ![Gradient 15](gradient-image/015.png) | ![Gradient 16](gradient-image/016.png) | ![Gradient 17](gradient-image/017.png) | ![Gradient 18](gradient-image/018.png) | ![Gradient 19](gradient-image/019.png) |
-
-| [#20](gradient-json/20) | [#21](gradient-json/21) | [#22](gradient-json/22) | [#23](gradient-json/23) | [#24](gradient-json/24) |
-| --- | --- | --- | --- | --- |
-| ![Gradient 20](gradient-image/020.png) | ![Gradient 21](gradient-image/021.png) | ![Gradient 22](gradient-image/022.png) | ![Gradient 23](gradient-image/023.png) | ![Gradient 24](gradient-image/024.png) |
-
-| [#25](gradient-json/25) | [#26](gradient-json/26) | [#27](gradient-json/27) | [#28](gradient-json/28) | [#29](gradient-json/29) |
-| --- | --- | --- | --- | --- |
-| ![Gradient 25](gradient-image/025.png) | ![Gradient 26](gradient-image/026.png) | ![Gradient 27](gradient-image/027.png) | ![Gradient 28](gradient-image/028.png) | ![Gradient 29](gradient-image/029.png) |
-
-| [#30](gradient-json/30) | [#31](gradient-json/31) | [#32](gradient-json/32) | [#33](gradient-json/33) | [#34](gradient-json/34) |
-| --- | --- | --- | --- | --- |
-| ![Gradient 30](gradient-image/030.png) | ![Gradient 31](gradient-image/031.png) | ![Gradient 32](gradient-image/032.png) | ![Gradient 33](gradient-image/033.png) | ![Gradient 34](gradient-image/034.png) |
-
-| [#35](gradient-json/35) | [#36](gradient-json/36) | [#37](gradient-json/37) | [#38](gradient-json/38) | [#39](gradient-json/39) |
-| --- | --- | --- | --- | --- |
-| ![Gradient 35](gradient-image/035.png) | ![Gradient 36](gradient-image/036.png) | ![Gradient 37](gradient-image/037.png) | ![Gradient 38](gradient-image/038.png) | ![Gradient 39](gradient-image/039.png) |
-
-| [#40](gradient-json/40) | [#41](gradient-json/41) | [#42](gradient-json/42) | [#43](gradient-json/43) | [#44](gradient-json/44) |
-| --- | --- | --- | --- | --- |
-| ![Gradient 40](gradient-image/040.png) | ![Gradient 41](gradient-image/041.png) | ![Gradient 42](gradient-image/042.png) | ![Gradient 43](gradient-image/043.png) | ![Gradient 44](gradient-image/044.png) |
-
-| [#45](gradient-json/45) | [#46](gradient-json/46) | [#47](gradient-json/47) | [#48](gradient-json/48) | [#49](gradient-json/49) |
-| --- | --- | --- | --- | --- |
-| ![Gradient 45](gradient-image/045.png) | ![Gradient 46](gradient-image/046.png) | ![Gradient 47](gradient-image/047.png) | ![Gradient 48](gradient-image/048.png) | ![Gradient 49](gradient-image/049.png) |
-
-#### The midpoint · #50
-
-[Gradient #50](gradient-json/50)
-
-![Gradient 50 in motion](gradient-gif/050.gif)
-
-#### Black ground · #51–100
-
-| [#51](gradient-json/51) | [#52](gradient-json/52) | [#53](gradient-json/53) | [#54](gradient-json/54) | [#55](gradient-json/55) |
-| --- | --- | --- | --- | --- |
-| ![Gradient 51](gradient-image/051.png) | ![Gradient 52](gradient-image/052.png) | ![Gradient 53](gradient-image/053.png) | ![Gradient 54](gradient-image/054.png) | ![Gradient 55](gradient-image/055.png) |
-
-| [#56](gradient-json/56) | [#57](gradient-json/57) | [#58](gradient-json/58) | [#59](gradient-json/59) | [#60](gradient-json/60) |
-| --- | --- | --- | --- | --- |
-| ![Gradient 56](gradient-image/056.png) | ![Gradient 57](gradient-image/057.png) | ![Gradient 58](gradient-image/058.png) | ![Gradient 59](gradient-image/059.png) | ![Gradient 60](gradient-image/060.png) |
-
-| [#61](gradient-json/61) | [#62](gradient-json/62) | [#63](gradient-json/63) | [#64](gradient-json/64) | [#65](gradient-json/65) |
-| --- | --- | --- | --- | --- |
-| ![Gradient 61](gradient-image/061.png) | ![Gradient 62](gradient-image/062.png) | ![Gradient 63](gradient-image/063.png) | ![Gradient 64](gradient-image/064.png) | ![Gradient 65](gradient-image/065.png) |
-
-| [#66](gradient-json/66) | [#67](gradient-json/67) | [#68](gradient-json/68) | [#69](gradient-json/69) | [#70](gradient-json/70) |
-| --- | --- | --- | --- | --- |
-| ![Gradient 66](gradient-image/066.png) | ![Gradient 67](gradient-image/067.png) | ![Gradient 68](gradient-image/068.png) | ![Gradient 69](gradient-image/069.png) | ![Gradient 70](gradient-image/070.png) |
-
-| [#71](gradient-json/71) | [#72](gradient-json/72) | [#73](gradient-json/73) | [#74](gradient-json/74) | [#75](gradient-json/75) |
-| --- | --- | --- | --- | --- |
-| ![Gradient 71](gradient-image/071.png) | ![Gradient 72](gradient-image/072.png) | ![Gradient 73](gradient-image/073.png) | ![Gradient 74](gradient-image/074.png) | ![Gradient 75](gradient-image/075.png) |
-
-| [#76](gradient-json/76) | [#77](gradient-json/77) | [#78](gradient-json/78) | [#79](gradient-json/79) | [#80](gradient-json/80) |
-| --- | --- | --- | --- | --- |
-| ![Gradient 76](gradient-image/076.png) | ![Gradient 77](gradient-image/077.png) | ![Gradient 78](gradient-image/078.png) | ![Gradient 79](gradient-image/079.png) | ![Gradient 80](gradient-image/080.png) |
-
-| [#81](gradient-json/81) | [#82](gradient-json/82) | [#83](gradient-json/83) | [#84](gradient-json/84) | [#85](gradient-json/85) |
-| --- | --- | --- | --- | --- |
-| ![Gradient 81](gradient-image/081.png) | ![Gradient 82](gradient-image/082.png) | ![Gradient 83](gradient-image/083.png) | ![Gradient 84](gradient-image/084.png) | ![Gradient 85](gradient-image/085.png) |
-
-| [#86](gradient-json/86) | [#87](gradient-json/87) | [#88](gradient-json/88) | [#89](gradient-json/89) | [#90](gradient-json/90) |
-| --- | --- | --- | --- | --- |
-| ![Gradient 86](gradient-image/086.png) | ![Gradient 87](gradient-image/087.png) | ![Gradient 88](gradient-image/088.png) | ![Gradient 89](gradient-image/089.png) | ![Gradient 90](gradient-image/090.png) |
-
-| [#91](gradient-json/91) | [#92](gradient-json/92) | [#93](gradient-json/93) | [#94](gradient-json/94) | [#95](gradient-json/95) |
-| --- | --- | --- | --- | --- |
-| ![Gradient 91](gradient-image/091.png) | ![Gradient 92](gradient-image/092.png) | ![Gradient 93](gradient-image/093.png) | ![Gradient 94](gradient-image/094.png) | ![Gradient 95](gradient-image/095.png) |
-
-| [#96](gradient-json/96) | [#97](gradient-json/97) | [#98](gradient-json/98) | [#99](gradient-json/99) | [#100](gradient-json/100) |
-| --- | --- | --- | --- | --- |
-| ![Gradient 96](gradient-image/096.png) | ![Gradient 97](gradient-image/097.png) | ![Gradient 98](gradient-image/098.png) | ![Gradient 99](gradient-image/099.png) | ![Gradient 100](gradient-image/100.png) |
-
-</details>
+The [catalogue](CATALOGUE.md) shows all 101 works in order. Its [provenance table](CATALOGUE.md#provenance) links each ID to the original metadata and the first transfer out of the mint wallet.
 
 ## Specification
 
@@ -225,7 +128,7 @@ Only the address returned by `owner()` can make these calls.
 | `transferOwnership(a)` | Transfer administration immediately to a nonzero address. |
 | `renounceOwnership()` | Set the administrator to zero. No public method restores the role. |
 
-Both ownership changes emit `OwnershipTransferred`. Neither metadata setter emits an event. Contract ownership alone gives no authority to move a collector’s token. The [contract reference](docs/contract.md) lists all 20 function selectors.
+Both ownership changes emit `OwnershipTransferred`. Neither metadata setter emits an event. Contract ownership alone gives no authority to move a collector’s token. The [ABI](abi/Gradient6529.json) defines 20 functions and four events.
 
 ### Invariants
 
@@ -240,7 +143,7 @@ sum(balanceOf(a) for every nonzero address a) = |L|
 
 Each live ID has exactly one nonzero holder. Only a burn can reduce supply. A burned ID can never return to circulation. Reads of `ownerOf`, `getApproved`, `tokenURI` and `tokenData` revert for an absent ID. The renderer can still reproduce its artwork.
 
-The contract exposes no `totalSupply()` or enumeration method. To reconstruct supply, replay mint and burn events in block, transaction and log order. Check each surviving ID against `ownerOf` at the same block and reconcile the counts with `balanceOf` for each holder.
+The contract rejects `balanceOf` for the zero address. It exposes no `totalSupply()` or enumeration method. To reconstruct supply, replay mint and burn events in block, transaction and log order. Check each surviving ID against `ownerOf` at the same block and reconcile the counts with `balanceOf` for each holder.
 
 ## Metadata and rendering
 
@@ -264,7 +167,7 @@ For example, the URI for #9 ends in `/9`. Its [metadata](gradient-json/9) points
 
 ### Renderer
 
-The renderer accepts every original ID, including an ID that a holder later burns. It has no administrator, storage variables or upgrade mechanism. Neither the collection nor the renderer calls the other. The [architecture notes](docs/architecture.md) compare what each path preserves if the gateway stops responding.
+The [renderer](https://etherscan.io/tx/0x033c2a13afea12fa650eab57bf56286dde1ab2f3511952fe8e89711dc62fed82) went live at block 26,724,607. It accepts every original ID, including an ID that a holder later burns. It has no administrator, storage variables or upgrade mechanism. Neither the collection nor the renderer calls the other. The reader rejects ETH and unknown selectors. It emits no events.
 
 | Renderer call | Result |
 | --- | --- |
@@ -274,7 +177,7 @@ The renderer accepts every original ID, including an ID that a holder later burn
 | `gifPart(j)` | Address of the data contract for part `j`. |
 | `gifChunk(j)` | Verified payload of part `j`, excluding the leading byte. |
 
-The first three calls revert with `InvalidToken(i)` for IDs above 100. For a valid ID, any metadata key other than the exact string `image` returns empty bytes. Part indices run from 0 through 111.
+The first three calls revert with `InvalidToken(i)` for IDs above 100. For a valid ID, any metadata key other than the exact string `image` returns empty bytes. Part indices run from 0 through 111. Higher indices revert with `InvalidPart(j)`.
 
 The [drawing code](renderer/src/GradientSVG.sol) reproduces the source bytes, including the short colour codes and the duplicate background rectangles in #0 through #3 and #51. A visually identical SVG can have a different hash.
 
@@ -290,7 +193,7 @@ The original animation contains **2,741,436 bytes**. Between blocks 26,723,642 a
 
 For each entry in the [ordered part ledger](renderer/deployments/parts.csv), read the runtime at one common Ethereum block. Verify its SHA-256 against `runtimeSha256` before removing the first byte. Require that byte to be `0x00`. Append the remaining bytes in ascending index order. Preserve any subsequent zero bytes.
 
-The renderer checks each runtime with Keccak-256. A mismatched part causes `PartUnavailable(j)`. A full read also verifies the assembled file. The recovered GIF has the SHA-256 digest below.
+The renderer checks each runtime with Keccak-256. A mismatched part causes `PartUnavailable(j)`. A full read also checks the assembled digest and reverts with `ImageMismatch()` on a mismatch. The recovered GIF has the SHA-256 digest below.
 
 ```text
 4dd234cbbf86852b983e05b9fc21caf0d12be2699d558d1cdfb89bbb81f5d2f2
@@ -331,6 +234,8 @@ The [publication index](deployments/publication.csv) covers 108 successful direc
 [Gradient #1](https://etherscan.io/tx/0x4279af3a758c4280b18ff844fc78838a27fa9f50845389368419760d75961e71) sold first, for 9.69 WETH on October 8, 2021. [#98](https://etherscan.io/tx/0x371a7c5b4e758a60d3fcdd1553bde2c5dd0773b548c948aef4e38d6e89885a6e) had the highest first sale at 29 WETH.
 
 The 6529 Museum received [#0, #50 and #100 together](https://etherscan.io/tx/0x1fe569321ba8130d3bb7b2fd1132464b43e00f07cc74512fcb3a32ed1a98352a) on October 30, 2021. On May 26, 2022, it received the other eight multiples of ten. All eleven remained with [6529museum.eth](https://etherscan.io/address/0xc6400a5584db71e41b0e5dfbdc769b54b91256cd) through the end of the transfer ledger.
+
+The nine other transfers without a payment in the transaction involved #18, #24, #25, #26, #29, #75, #77, #79 and #82.
 
 The last work to leave the initial wallet was [#26](https://etherscan.io/tx/0xa9735d3a9c6b799d89e20cad4f2ab843e0d002570664c3bb43d88da3bcbcf105), on August 8, 2024.
 
@@ -380,13 +285,13 @@ On December 28, 2026, each Gradient generated **39.02 base TDH per full day**, t
 
 A Gradient held for 30 full days contributes `30 × 39.02 = 1,170.60` before rounding and multipliers. Each of the first five Gradients also adds 0.02 to the collector’s multiplier across eligible holdings. Five take a multiplier of 1.00 to 1.10. A sixth contributes its own holding days without increasing that bonus.
 
-At the next applicable snapshot after a sale, the seller loses that token’s contribution. The multiplier can also fall. The [dated comparison](docs/protocol.md) covered 101 Gradients, 592 Meme Cards and 1,000 Pebbles. The [network rules](https://api.6529.io/api/tdh/rules) can change independently of the NFT contract.
+At the next applicable snapshot after a sale, the seller loses that token’s contribution. The multiplier can also fall. The [dated comparison](VERIFICATION.md#network-rates) covered 101 Gradients, 592 Meme Cards and 1,000 Pebbles. The [network rules](https://api.6529.io/api/tdh/rules) can change independently of the NFT contract.
 
 ## Backwards compatibility
 
 The collection supports ERC-165 (`0x01ffc9a7`), ERC-721 (`0x80ac58cd`) and ERC-721 Metadata (`0x5b5e139f`). It reports no support for ERC-721 Enumerable or ERC-2981. Deploying the renderer changed none of those interfaces.
 
-A wallet that [follows the original URI](docs/reading.md) reads a gateway document and displays a PNG or GIF. A client that reads the renderer directly gets an SVG or GIF. The renderer reproduces the historical PNG **links**. Recovering the actual PNG files still requires IPFS or another copy of the [PNG directory](gradient-image).
+A wallet that follows the original URI reads a gateway document and displays a PNG or GIF. A client that reads the renderer directly gets an SVG or GIF. The renderer reproduces the historical PNG **links**. Recovering the actual PNG files still requires IPFS or another copy of the [PNG directory](gradient-image).
 
 ### Resolving a renderer URI
 
@@ -396,30 +301,21 @@ The renderer exposes the display document for #50 at the URI below. At the Decem
 web3://0xb1730d9bec5dc18c52a0c425a7bc7e499c1deb4f/tokenJSON/50
 ```
 
-1. Resolve the [ERC-4804](https://eips.ethereum.org/EIPS/eip-4804) URI on Ethereum mainnet. In automatic mode the decimal argument selects `tokenJSON(uint256)` with ID 50.
-2. Decode the returned string as JSON. Its `image` value is `onchain:image/gif`. Its `metadata_contract` identifies the renderer.
-3. Call `metadata(50, "image")` on that renderer. Decode the returned byte array as a GIF. The [renderer specification](renderer/REFERENCE.md) pins the revisions of the draft metadata standards used here.
+The following steps use the December 26, 2026 revisions of the Ethereum standards. ERC-4804 was final. ERC-8048 and ERC-8493 were drafts.
 
-On December 27, 2026, OpenSea displayed #49 and played #50 in two [test collections](renderer/COMPATIBILITY.md). One supplied its own JSON. The other used the renderer for the entire document. The holder burned all four samples. None belonged to the original collection.
+1. Resolve the [ERC-4804](https://github.com/ethereum/ERCs/blob/ceb9c40e2f788b61ae8e4bf2f508f4d7d5844fff/ERCS/erc-4804.md) URI in automatic mode. Treat the decimal ID as a uint256 argument and parse the returned string as JSON.
+2. For [ERC-8493](https://github.com/ethereum/ERCs/blob/ceb9c40e2f788b61ae8e4bf2f508f4d7d5844fff/ERCS/erc-8493.md), the top-level `image` field gives the lookup key. Its value specifies the media type, `onchain:image/svg+xml` or `onchain:image/gif`.
+3. On Ethereum, call [ERC-8048](https://github.com/ethereum/ERCs/blob/ceb9c40e2f788b61ae8e4bf2f508f4d7d5844fff/ERCS/erc-8048.md) `metadata(uint256,string)` on the named renderer with the same numeric ID and the exact key `image`. Decode one ABI byte array. Its contents are the file itself. No Base64 or HTTP request is necessary.
+
+On December 27, 2026, OpenSea displayed #49 and played #50 in two [test collections](VERIFICATION.md#client-observations). One supplied its own JSON. The other used the renderer for the entire document. The holder burned all four samples. None belonged to the original collection.
 
 On December 28, 6529 deployed [reader support](https://github.com/6529-Collections/6529seize-backend/pull/3079). A local replay generated four image variants for each of the 101 works. The original collection continued to use its gateway URLs, so these tests did not exercise a live change to its base URI.
 
 ## Test cases
 
-### Read a token
+### Read results
 
-Use Foundry and set `ETH_RPC_URL` to an Ethereum mainnet archive endpoint. These calls require no wallet. Pin all reads to the same block. The examples use [block 26,724,616](https://etherscan.io/block/26724616), after deployment of the renderer.
-
-```sh
-collection=0x0C58Ef43fF3032005e472cB5709f8908aCb00205
-reader=0xb1730D9BEC5DC18C52A0c425A7bC7e499c1Deb4F
-block=26724616
-
-cast call "$collection" 'tokenURI(uint256)(string)' 50 --block "$block"
-cast call "$collection" 'tokenData(uint256)(string)' 50 --block "$block"
-cast call "$reader" 'originalJSON(uint256)(string)' 50 --block "$block"
-cast call "$reader" 'tokenJSON(uint256)(string)' 50 --block "$block"
-```
+The [read commands](VERIFICATION.md#read-a-token) query both contracts at [block 26,724,616](https://etherscan.io/block/26724616). An empty string is a successful read. An absent ID makes the collection revert.
 
 | Call | Expected result |
 | --- | --- |
@@ -431,36 +327,6 @@ cast call "$reader" 'tokenJSON(uint256)(string)' 50 --block "$block"
 | Renderer · `metadata(50, "Image")` | Empty bytes. Keys are case-sensitive. |
 | Collection · `tokenData(101)` | Revert. This ID never existed. |
 | Renderer · `tokenJSON(101)` | Revert with `InvalidToken(101)`. |
-
-### Recover the artwork
-
-The SVG for #49 fits in a single call. From the checkout root, read the bytes, verify their SHA-256 against the archive and save them to a new file.
-
-```sh
-reader=0xb1730D9BEC5DC18C52A0c425A7bC7e499c1Deb4F
-cast call "$reader" 'metadata(uint256,string)(bytes)' 49 image --block 26724616 |
-python -c '
-import hashlib, json, sys
-from pathlib import Path
-result = sys.stdin.read().strip()
-if not result:
-    raise SystemExit("No RPC output. Check the endpoint and archive access.")
-data = bytes.fromhex(result.removeprefix("0x"))
-expected = json.loads(Path("deployments/art.json").read_text())["gradient-svg/049.svg"]
-if hashlib.sha256(data).hexdigest() != expected:
-    raise SystemExit("Unexpected SVG bytes")
-with open("recovered-049.svg", "xb") as output:
-    output.write(data)
-'
-```
-
-The GIF for #50 can exceed an RPC provider’s response limit. Run the next command from the repository root. It retrieves the data contracts in small batches at one finalized block and verifies the assembled GIF before writing it.
-
-```sh
-python renderer/recover.py recovered-050.gif
-```
-
-The SHA-256 of #49 is `25bf2f19b1479befde3668cf6a8ffad5e7574ded62663c0dff13f2bfe193c931`. The expected GIF digest appears under [Reconstructing #50][gif]. Both commands leave existing files intact.
 
 ### State transition examples
 
@@ -482,46 +348,12 @@ Each case starts with a live token held by Alice. Bob has individual approval fo
 
 [Sourcify](https://sourcify.dev/server/v2/contract/1/0x0C58Ef43fF3032005e472cB5709f8908aCb00205?fields=all) reports exact creation and runtime matches for the collection. The compiler includes source metadata in the bytecode. Changing the source path or even the trailing blank lines can change the result. The [collection build record](deployments/mainnet.json) and [renderer build record](renderer/deployments/mainnet.json) preserve the inputs separately.
 
-### Offline verification
-
-Use Foundry 1.7.1 and Python 3.12. Foundry downloads the pinned compilers on first use. Once both are available, the following checks run locally without an Ethereum provider or signing key.
-
-```sh
-forge build
-python tools/check.py
-python tools/inventory.py
-python -m unittest discover -s tools
-forge test
-(
-  cd renderer
-  forge build
-  python -m unittest discover
-  forge test
-  python verify.py
-)
-```
-
-The collection checks compare the compiled creation and runtime bytes with the recorded digests. They check the [ABI](abi/Gradient6529.json) and storage layout, replay the transfers and reconcile the 81 sale prices. The inventory reconstructs four IPFS directory identifiers from 302 files. The renderer replay runs the constructors on a local EVM, installs the recorded part fixtures and compares every recovered work with the archive.
-
-The [collection tests](docs/testing.md) exercise permissions and invariants across sequences of transfers, approvals and burns. The [renderer tests](renderer/TESTING.md) include missing and corrupt parts. Both projects use coverage gates and mutation tests. Extended fuzzing, symbolic checks and independent EVM runs are manual. These results do not constitute an independent audit.
-
-### Independent network checks
-
-The historical checks need the compiled artifacts and an archive endpoint that accepts batches of RPC calls. Set `ETH_RPC_URL` to that endpoint.
-
-```sh
-python tools/mainnet.py
-python tools/mainnet.py --finalized
-(
-  cd renderer
-  python verify.py --mainnet
-  python verify.py --mainnet-parts
-)
-```
-
-The first command checks the deployment input and 102 events against Blockscout. It then reads the runtime, administrator and all 101 tokens at block 26,713,879. If Blockscout limits access, supply a [saved event export](docs/verification.md) with `--events`. The second command repeats the state checks at one finalized block. It expects the recorded administrator and metadata, and all 101 tokens to exist. A later legitimate change can fail that comparison.
-
-The renderer commands check the pinned deployment and recover the GIF independently at finality. To verify sales against independent evidence, compare each transfer with its receipt and the matching Wyvern event. The [settlement procedure](docs/distribution.md) explains how to supply the exported logs. A local replay alone cannot establish that a historical export was complete.
+| Record | Contents |
+| --- | --- |
+| [Catalogue](CATALOGUE.md) | All 101 works, original metadata, first settlements and recorded holders |
+| [Verification](VERIFICATION.md) | Ethereum reads, artwork recovery, bytecode comparisons and settlement checks |
+| [Testing](TESTING.md) | Local EVM tests, coverage, mutation campaigns and independent models |
+| [Security](SECURITY.md) | Permissions, trust assumptions, recovery limits and how to report a concern |
 
 ## Security considerations
 
@@ -529,35 +361,11 @@ The renderer commands check the pinned deployment and recover the GIF independen
 - **Contract wallets need a receiver.** For a Safe, check that its configured handler accepts `onERC721Received`. Simulate the intended call. A plain `transferFrom` skips the callback and can strand a token.
 - **Metadata remains mutable.** The administrator can replace either string without an event. A complete change history requires transaction inputs and internal calls. Renunciation would freeze the existing settings, including any dependence on the current gateway.
 - **A file hash identifies bytes.** It cannot guarantee that an IPFS node retains them. Treat arbitrary SVG markup as untrusted. Verify the decoded bytes against the [artwork hashes](deployments/art.json) before serving them.
-- **A provider can reject a large read.** The full GIF call returns 5,483,010 hex characters including `0x`. A local transaction used 16,067,919 gas. An RPC read costs no ETH. If the response exceeds a provider limit, use the individual parts.
+- **A provider can reject a large read.** The full GIF call returns 5,483,010 hex characters including `0x`. A local replay used 16,067,919 gas. An RPC read costs no ETH. If the response exceeds a provider limit, use the individual parts.
 - **A successful render proves no ownership.** Always check the original contract for the holder and existence of a token.
 
 ## Corrections and licensing
 
-For a historical correction, include the token ID, block number and hash, transaction or file, and the observation that differs. Preserve the earlier record when adding a later snapshot. Send sensitive reports privately to a maintainer. The [contribution guide](docs/reporting.md) lists the checks for a pull request.
+For historical corrections, include the token ID, block number and hash, and the transaction or file that supports the change. Follow the [reporting policy](SECURITY.md#reporting) for sensitive findings. The [contribution guide](TESTING.md#contributing) covers sign-off and local checks.
 
 The [original contract](contracts/6529Gradient.sol) and [renderer](renderer/src/GradientRenderer.sol) carry MIT license identifiers. This repository grants no additional rights to the artwork.
-
-[motivation]: #motivation
-[collection]: #the-collection
-[catalogue]: #all-101-works
-[spec]: #specification
-[initial]: #initial-state
-[transitions]: #state-transitions
-[invariants]: #invariants
-[metadata]: #metadata-and-rendering
-[gif]: #reconstructing-50
-
-[rationale]: #rationale
-[history]: #genesis-and-distribution
-[sales]: #auction-settlements
-[census]: #supply-and-ownership
-[protocol]: #gradient-in-the-6529-protocol
-[compatibility]: #backwards-compatibility
-[cases]: #test-cases
-
-[read]: #read-a-token
-[recovery]: #recover-the-artwork
-[verification]: #reference-implementations-and-verification
-[security]: #security-considerations
-[licensing]: #corrections-and-licensing

@@ -23,23 +23,26 @@ class VerificationTests(unittest.TestCase):
         cls.manifest = load(HERE / "gradient50.json")
 
     def test_method_and_test_map(self):
-        reference = (HERE / "REFERENCE.md").read_text(encoding="utf8")
-        testing = (HERE / "TESTING.md").read_text(encoding="utf8")
-        overview = (HERE / "README.md").read_text(encoding="utf8")
+        reference = (HERE.parent / "VERIFICATION.md").read_text(encoding="utf8")
+        testing = (HERE.parent / "TESTING.md").read_text(encoding="utf8")
+        overview = (HERE.parent / "README.md").read_text(encoding="utf8")
         for name, spec in self.record["contracts"].items():
-            self.assertIn(spec["address"], overview)
+            self.assertIn(spec["address"], reference)
             self.assertIn(spec["transaction"], reference)
             self.assertIn(spec["runtimeSha256"], testing)
             self.assertIn(f'{spec["gasUsed"]:,}', reference)
+            heading = "Renderer interface" if name == READER else "First test contract"
+            section = reference.partition(f"### {heading}\n")[2].partition("\n##")[0]
             for method in artifact(name)["methodIdentifiers"]:
-                self.assertIn(f"`{method}`", reference)
+                self.assertIn(f"`{method}`", section)
         self.assertIn(self.record["verification"]["hash"], testing)
         self.assertIn(self.manifest["sha256"], overview)
         pattern = r"((?:test|invariant_)\w+)"
         names = [name for path in (HERE / "test").glob("*.t.sol")
                  for name in re.findall(r"function " + pattern + r"\(", path.read_text())]
         self.assertEqual(len(names), 25)
-        self.assertCountEqual(names, re.findall(r"\x60" + pattern + r"\x60", testing))
+        section = testing.partition("### Rules and regression tests\n")[2].partition("\n##")[0]
+        self.assertCountEqual(names, re.findall(r"`" + pattern + r"`", section))
 
     def test_creation_and_layout(self):
         for key in ("bytecode", "abi", "storageLayout", "metadata"):
