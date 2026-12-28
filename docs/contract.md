@@ -44,7 +44,7 @@ The final four calls require the administrator. Both ownership changes emit `Own
 - `setApprovalForAll(address,bool)` grants or revokes an operator for the caller and emits `ApprovalForAll`. Self-appointment reverts. Revocation leaves individual approvals in place.
 - `transferFrom(address,address,uint256)` requires the current holder as sender argument and a nonzero destination. It clears the ID's approval, emits `Approval` and then `Transfer`, even for a transfer to the same holder.
 - `safeTransferFrom(address,address,uint256)` and `safeTransferFrom(address,address,uint256,bytes)` also call `onERC721Received` on a destination with code. The short form supplies empty bytes. The receiver observes the new ownership. Rejection rolls back the transfer, balances and approval.
-- `burn(uint256)` clears approval, decreases the holder's balance and emits a `Transfer` to zero. Owner, approval, URI and data queries then revert. The old data is no longer accessible through the getter. Burning does not erase public history or delete the token's data mapping.
+- `burn(uint256)` clears approval, decreases the holder's balance and emits `Approval` followed by `Transfer` to zero. Owner, approval, URI and data queries then revert. The old data is no longer accessible through the getter. Burning does not erase public history or delete the token's data mapping.
 
 ## Invariants
 

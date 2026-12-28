@@ -26,10 +26,10 @@ The display document preserves the original traits. For a still work it selects 
 
 ## Recover the animation
 
-Choose a new output path. Run this command in the renderer directory with Python 3.12 and a batch-capable Ethereum RPC endpoint.
+Choose a new output path. Run this command from the repository root with Python 3.12 and a batch-capable Ethereum RPC endpoint.
 
 ```sh
-python recover.py recovered-050.gif
+python renderer/recover.py recovered-050.gif
 ```
 
 [Recovery](recover.py) checks the [manifest](gradient50.json) against the pinned record. It needs neither a compiler nor a local copy of the artwork. It reads the 112 code bodies at one finalized block, checks the block hash, removes the STOP bytes and verifies the complete file before writing. It never overwrites an existing file. The original GIF has 2,741,436 bytes. Its SHA-256 is `4dd234cbbf86852b983e05b9fc21caf0d12be2699d558d1cdfb89bbb81f5d2f2`.

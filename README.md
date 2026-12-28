@@ -57,7 +57,7 @@ Total Days Held (TDH) came later. By December 2026, a Gradient carried the [high
 
 ## The collection
 
-The launch thread described 100 shades. Post 89 singled out #50. It moves. The mint receipt records 101 IDs. The original metadata identifies 100 still works and one animation.
+The [launch thread](docs/collection.md) described 100 shades. Post 89 singled out #50. It moves. The mint receipt records 101 IDs. The original metadata identifies 100 still works and one animation.
 
 | ID | Count | Background | Original display file | Original contract data at block 26,728,840 |
 | --- | ---: | --- | --- | --- |
@@ -78,7 +78,7 @@ The symbol gets lighter at each step. [#49](gradient-svg/049.svg) uses `#7d7d7d`
 <details>
 <summary>Show the full sequence, from #0 through #100</summary>
 
-Select a number to read the original metadata for that work.
+Select a number to read the original metadata for that work. The [standalone catalogue](docs/catalogue.md) shows the same sequence.
 
 #### White ground · #0–49
 
@@ -264,7 +264,7 @@ For example, the URI for #9 ends in `/9`. Its [metadata](gradient-json/9) points
 
 ### Renderer
 
-The renderer accepts every original ID, including an ID that a holder later burns. It has no administrator, storage variables or upgrade mechanism. Neither the collection nor the renderer calls the other.
+The renderer accepts every original ID, including an ID that a holder later burns. It has no administrator, storage variables or upgrade mechanism. Neither the collection nor the renderer calls the other. The [architecture notes](docs/architecture.md) compare what each path preserves if the gateway stops responding.
 
 | Renderer call | Result |
 | --- | --- |
@@ -386,7 +386,7 @@ At the next applicable snapshot after a sale, the seller loses that token’s co
 
 The collection supports ERC-165 (`0x01ffc9a7`), ERC-721 (`0x80ac58cd`) and ERC-721 Metadata (`0x5b5e139f`). It reports no support for ERC-721 Enumerable or ERC-2981. Deploying the renderer changed none of those interfaces.
 
-A wallet that follows the original URI reads a gateway document and displays a PNG or GIF. A client that reads the renderer directly gets an SVG or GIF. The renderer reproduces the historical PNG **links**. Recovering the actual PNG files still requires IPFS or another copy of the [PNG directory](gradient-image).
+A wallet that [follows the original URI](docs/reading.md) reads a gateway document and displays a PNG or GIF. A client that reads the renderer directly gets an SVG or GIF. The renderer reproduces the historical PNG **links**. Recovering the actual PNG files still requires IPFS or another copy of the [PNG directory](gradient-image).
 
 ### Resolving a renderer URI
 
@@ -454,7 +454,7 @@ with open("recovered-049.svg", "xb") as output:
 '
 ```
 
-The GIF for #50 can exceed an RPC provider’s response limit. This command retrieves the data contracts in small batches at one finalized block and verifies the assembled GIF before writing it.
+The GIF for #50 can exceed an RPC provider’s response limit. Run the next command from the repository root. It retrieves the data contracts in small batches at one finalized block and verifies the assembled GIF before writing it.
 
 ```sh
 python renderer/recover.py recovered-050.gif
