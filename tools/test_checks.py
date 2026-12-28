@@ -3,13 +3,35 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from check import ARTIFACT, check_build, check_collection, check_history, digest, publication_rows, read
+from check import (ARTIFACT, check_build, check_catalogue, check_collection, check_history,
+                   check_links, digest, publication_rows, read)
+from distribution import FIRST, rows
 from history import abi_string, calldata, compare
 from inventory import INVENTORY, verify_inventory, verify_roots
 from mainnet import ADMIN, TRANSFER, census, read_batch, replay, string_result, word
 
 
 class InventoryTests(unittest.TestCase):
+    def test_catalogue_matches_the_ledger(self):
+        doc = Path("CATALOGUE.md").read_text(encoding="utf8")
+        transfers = rows(FIRST)
+        check_catalogue(doc, transfers)
+        for original, changed in [("gradient-gif/050.gif", "gradient-image/049.png"),
+                                  ("9.69 WETH", "9.69 ETH"),
+                                  ("gradient-json/49)", "gradient-json/50)"),
+                                  ("2021-10-30", "2021-10-31")]:
+            with self.subTest(original=original), self.assertRaisesRegex(ValueError, "catalogue"):
+                check_catalogue(doc.replace(original, changed, 1), transfers)
+
+    def test_link_to_missing_section(self):
+        with TemporaryDirectory() as directory:
+            page = Path(directory) / "README.md"
+            page.write_text("## First section\n\n[Read](#first-section)")
+            check_links(page)
+            page.write_text("[Read](#first-section)")
+            with self.assertRaisesRegex(ValueError, "first-section"):
+                check_links(page)
+
     def test_committed_inventory(self):
         verify_inventory()
 
