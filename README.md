@@ -16,7 +16,7 @@ On October 5, 2021, three minutes after the [mint](https://etherscan.io/tx/0x51d
 
 The description field in [every Gradient](gradient-json) is blank.
 
-[Gradient #1](https://etherscan.io/tx/0x4279af3a758c4280b18ff844fc78838a27fa9f50845389368419760d75961e71) sold first, for 9.69 WETH on October 8. The museum received [#0, #50 and #100 together](https://etherscan.io/tx/0x1fe569321ba8130d3bb7b2fd1132464b43e00f07cc74512fcb3a32ed1a98352a) later that month. By May 2022 it held every multiple of ten.
+[Gradient #1](https://etherscan.io/tx/0x4279af3a758c4280b18ff844fc78838a27fa9f50845389368419760d75961e71) sold first, for 9.69 WETH on October 8. The 6529 Museum received [#0, #50 and #100 together](https://etherscan.io/tx/0x1fe569321ba8130d3bb7b2fd1132464b43e00f07cc74512fcb3a32ed1a98352a) later that month. By May 2022 it held every multiple of ten.
 
 [Total Days Held (TDH)](docs/protocol.md) came later. On December 28, 2026, each Gradient generated **39.02 base TDH per full day**, the highest rate in the 6529 network. Gradients were the only NFTs above [NakamotoFreedom](https://6529.io/the-memes/4), Meme Card #4, at 13.09.
 
