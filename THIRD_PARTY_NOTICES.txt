@@ -1,3 +1,7 @@
+OpenZeppelin Contracts v4.3.2
+The ERC165 and ERC721Burnable implementations in contracts/6529Gradient.sol match this version.
+https://github.com/OpenZeppelin/openzeppelin-contracts/blob/0c4de6721d9668d7b5b2c5a9400fd0b2a5e8de90/LICENSE
+
 The MIT License (MIT)
 
 Copyright (c) 2016-2020 zOS Global Limited
