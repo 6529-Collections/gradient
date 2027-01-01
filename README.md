@@ -71,6 +71,8 @@ For a still work with ID `i`, the red, green and blue channels of the symbol hav
 channel(i) = floor((255 × i + 50) / 100)
 ```
 
+The SVGs follow this formula for every still work. The original PNGs also follow it, except for two works, whose symbols are one level darker: [#70](gradient-image/070.png) uses 178 (`#b2b2b2`) instead of 179 (`#b3b3b3`), and [#90](gradient-image/090.png) uses 229 (`#e5e5e5`) instead of 230 (`#e6e6e6`).
+
 The symbol gets lighter at each step. [#49](gradient-svg/049.svg) uses `#7d7d7d` on white. [#51](gradient-svg/051.svg) uses `#828282` on black. The background changes between them.
 
 The [catalogue](CATALOGUE.md) shows all 101 works in order. Its [provenance table](CATALOGUE.md#provenance) links each ID to the original metadata and the first transfer out of the mint wallet.
